@@ -141,9 +141,9 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     // Local Demo Fallback — active ONLY when .env Supabase credentials are not set
-    if (identity.toLowerCase() === 'admin' && secret === '0000') {
+    if (identity.toLowerCase() === 'salom' && secret === '0000') {
       const session: AdminUser = {
-        username: 'admin',
+        username: 'salom',
         displayName: 'AIRFAN Admin (Demo)',
         role: 'admin',
         provider: 'local',
@@ -158,7 +158,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       return { ok: true };
     }
 
-    return { ok: false, error: 'Неверный логин или пароль. Для демо-режима: admin / 0000' };
+    return { ok: false, error: 'Неверный логин или пароль. Для демо-режима: salom / 0000' };
   }, []);
 
   const logout = useCallback(async () => {

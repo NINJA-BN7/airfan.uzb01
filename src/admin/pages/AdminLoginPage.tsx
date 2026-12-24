@@ -55,7 +55,7 @@ export function AdminLoginPage() {
   };
 
   const fillDemo = () => {
-    setValue('username', 'admin', { shouldValidate: true });
+    setValue('username', 'salom', { shouldValidate: true });
     setValue('password', '0000', { shouldValidate: true });
     setAuthError(null);
   };
@@ -112,7 +112,7 @@ export function AdminLoginPage() {
                   id="admin-username"
                   type={authMode === 'supabase' ? 'email' : 'text'}
                   autoComplete="username"
-                  placeholder={authMode === 'supabase' ? 'admin@airfan.uz' : 'admin'}
+                  placeholder={authMode === 'supabase' ? 'admin@airfan.uz' : 'salom'}
                   className="h-11 border-white/15 bg-navy-950 pl-10 text-white placeholder:text-slate-500 focus-visible:border-electric-400"
                   {...register('username')}
                 />
