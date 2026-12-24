@@ -130,10 +130,10 @@ export function Footer({ onOpenQuote }: FooterProps) {
             © {year} {COMPANY_INFO.legalName}. {s.footer.rights} ИНН: {COMPANY_INFO.inn}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span>{s.footer.vatNote}</span>
-            <Link to="/admin" className="font-mono text-slate-400 transition-colors hover:text-electric-400">
+            <Link to="/admin" className="mr-2 font-mono text-slate-400 transition-colors hover:text-electric-400">
               Admin
             </Link>
+            <span>{s.footer.vatNote}</span>
             <span className="font-mono text-slate-600">AIRFAN v2.1</span>
           </div>
         </div>
