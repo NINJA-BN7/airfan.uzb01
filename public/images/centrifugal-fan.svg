@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="scroll" x1="180" y1="120" x2="540" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B1426"/>
+    </linearGradient>
+    <linearGradient id="motor" x1="480" y1="240" x2="670" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#060D1A"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E1B33" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <!-- Floor shadow -->
+  <ellipse cx="410" cy="502" rx="260" ry="26" fill="#060D1A" fill-opacity="0.16"/>
+  <!-- Heavy steel base frame -->
+  <rect x="175" y="458" width="470" height="32" rx="4" fill="#0B1426"/>
+  <rect x="195" y="468" width="430" height="12" rx="2" fill="#1E293B"/>
+  <!-- Volute / snail discharge outlet (top-right vertical) -->
+  <path d="M350 96 L510 96 L510 218 C510 340 460 458 320 458 C195 458 145 368 145 270 C145 170 230 96 350 96 Z" fill="url(#scroll)" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Outlet flange -->
+  <rect x="336" y="76" width="188" height="24" rx="3" fill="#475569" stroke="#0B1426" stroke-width="2"/>
+  <rect x="358" y="84" width="144" height="8" rx="1" fill="#0B1426"/>
+  <g fill="#E2E8F0">
+    <circle cx="348" cy="88" r="3"/><circle cx="512" cy="88" r="3"/>
+    <circle cx="430" cy="88" r="3"/>
+  </g>
+  <!-- Electric blue engineering accent ring -->
+  <circle cx="315" cy="295" r="122" fill="#060D1A" stroke="#00AEEF" stroke-width="3"/>
+  <circle cx="315" cy="295" r="102" fill="#0A1426" stroke="#334155" stroke-width="2"/>
+  <!-- Inlet radial vanes -->
+  <g transform="translate(315 295)" stroke="#64748B" stroke-width="4" stroke-linecap="round">
+    <line x1="0" y1="-92" x2="26" y2="-38"/><line x1="46" y1="-80" x2="40" y2="-22"/>
+    <line x1="80" y1="-46" x2="44" y2="6"/><line x1="92" y1="0" x2="36" y2="28"/>
+    <line x1="80" y1="46" x2="20" y2="42"/><line x1="46" y1="80" x2="-8" y2="44"/>
+    <line x1="0" y1="92" x2="-26" y2="38"/><line x1="-46" y1="80" x2="-40" y2="22"/>
+    <line x1="-80" y1="46" x2="-44" y2="-6"/><line x1="-92" y1="0" x2="-36" y2="-28"/>
+    <line x1="-80" y1="-46" x2="-20" y2="-42"/><line x1="-46" y1="-80" x2="8" y2="-44"/>
+  </g>
+  <circle cx="315" cy="295" r="36" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="315" cy="295" r="14" fill="#00AEEF"/>
+  <!-- Side mounted industrial motor with cooling fins -->
+  <rect x="495" y="340" width="130" height="118" rx="4" fill="#1E293B"/>
+  <rect x="485" y="255" width="155" height="122" rx="10" fill="url(#motor)" stroke="#0F172A" stroke-width="2"/>
+  <g stroke="#060D1A" stroke-width="4" stroke-linecap="round">
+    <line x1="498" y1="274" x2="626" y2="274"/>
+    <line x1="498" y1="290" x2="626" y2="290"/>
+    <line x1="498" y1="306" x2="626" y2="306"/>
+    <line x1="498" y1="322" x2="626" y2="322"/>
+    <line x1="498" y1="338" x2="626" y2="338"/>
+    <line x1="498" y1="354" x2="626" y2="354"/>
+  </g>
+  <!-- Motor rear fan cowl -->
+  <path d="M638 255 h24 a18 18 0 0 1 18 18 v86 a18 18 0 0 1 -18 18 h-24 Z" fill="#0B1426" stroke="#334155" stroke-width="2"/>
+  <!-- Motor junction box -->
+  <rect x="530" y="218" width="66" height="40" rx="4" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="548" cy="238" r="4" fill="#00AEEF"/>
+  <path d="M40 60 V40 H60 M740 40 H760 V60 M40 540 V560 H60 M740 560 H760 V540" stroke="#0E1B33" stroke-opacity="0.22" stroke-width="2"/>
+</svg>
+

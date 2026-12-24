@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="box" x1="160" y1="140" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B1426"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E1B33" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <!-- Floor shadow -->
+  <ellipse cx="400" cy="496" rx="270" ry="24" fill="#060D1A" fill-opacity="0.16"/>
+  <!-- Rubber anti-vibration mounts -->
+  <rect x="200" y="458" width="46" height="28" rx="3" fill="#060D1A"/>
+  <rect x="554" y="458" width="46" height="28" rx="3" fill="#060D1A"/>
+  <!-- Top outlet collar -->
+  <rect x="490" y="90" width="128" height="48" rx="3" fill="url(#steel)" stroke="#0F172A" stroke-width="2"/>
+  <rect x="478" y="76" width="152" height="16" rx="2" fill="#475569" stroke="#0B1426" stroke-width="1.5"/>
+  <!-- Left intake collar -->
+  <rect x="108" y="210" width="62" height="170" rx="3" fill="url(#steel)" stroke="#0F172A" stroke-width="2"/>
+  <rect x="92" y="196" width="18" height="198" rx="2" fill="#1E293B"/>
+  <!-- Main insulated cabinet -->
+  <rect x="166" y="136" width="490" height="324" rx="8" fill="url(#box)" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Corner aluminum profiles -->
+  <rect x="166" y="136" width="22" height="324" fill="#475569" fill-opacity="0.45"/>
+  <rect x="634" y="136" width="22" height="324" fill="#475569" fill-opacity="0.45"/>
+  <rect x="166" y="136" width="490" height="18" fill="#64748B" fill-opacity="0.35"/>
+  <!-- Service access door -->
+  <rect x="206" y="176" width="268" height="244" rx="6" fill="#0E1B33" stroke="#334155" stroke-width="2"/>
+  <!-- Door latches -->
+  <rect x="444" y="218" width="14" height="32" rx="2" fill="#94A3B8"/>
+  <rect x="444" y="348" width="14" height="32" rx="2" fill="#94A3B8"/>
+  <!-- Inspection window with internal blower -->
+  <circle cx="322" cy="298" r="76" fill="#060D1A" stroke="#00AEEF" stroke-width="3"/>
+  <circle cx="322" cy="298" r="58" stroke="#334155" stroke-width="2" stroke-dasharray="10 6"/>
+  <circle cx="322" cy="298" r="22" fill="#1E293B" stroke="#00AEEF" stroke-width="2"/>
+  <!-- Control panel section on right -->
+  <rect x="498" y="176" width="120" height="244" rx="6" fill="#0B1426" stroke="#334155" stroke-width="2"/>
+  <rect x="514" y="198" width="88" height="58" rx="4" fill="#060D1A" stroke="#00AEEF" stroke-width="1.5"/>
+  <!-- Waveform indicator -->
+  <path d="M524 234 L536 226 L548 232 L560 214 L572 228 L584 220 L594 226" stroke="#00AEEF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Status LEDs -->
+  <circle cx="526" cy="284" r="5" fill="#10B981"/>
+  <circle cx="546" cy="284" r="5" fill="#00AEEF"/>
+  <circle cx="566" cy="284" r="5" fill="#475569"/>
+  <rect x="514" y="314" width="88" height="10" rx="2" fill="#1E293B"/>
+  <rect x="514" y="334" width="88" height="10" rx="2" fill="#1E293B"/>
+  <rect x="514" y="354" width="60" height="10" rx="2" fill="#1E293B"/>
+  <path d="M40 60 V40 H60 M740 40 H760 V60 M40 540 V560 H60 M740 560 H760 V540" stroke="#0E1B33" stroke-opacity="0.22" stroke-width="2"/>
+</svg>
+

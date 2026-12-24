@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="160" y1="120" x2="640" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="40%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B1426"/>
+    </linearGradient>
+    <linearGradient id="curb" x1="200" y1="320" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#060D1A"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E1B33" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <!-- Floor shadow -->
+  <ellipse cx="400" cy="498" rx="255" ry="26" fill="#060D1A" fill-opacity="0.16"/>
+  <!-- Square base mounting plate -->
+  <path d="M160 442 L400 400 L640 442 L400 492 Z" fill="#0B1426"/>
+  <path d="M180 434 L400 392 L620 434 L400 478 Z" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+  <!-- Insulated roof curb body -->
+  <path d="M235 322 L400 288 L565 322 V425 L400 462 L235 425 Z" fill="url(#curb)" stroke="#0F172A" stroke-width="2"/>
+  <line x1="400" y1="288" x2="400" y2="462" stroke="#475569" stroke-width="1.5"/>
+  <!-- Internal protective louver mesh -->
+  <rect x="215" y="258" width="370" height="72" rx="6" fill="#060D1A" stroke="#334155" stroke-width="2"/>
+  <g stroke="#00AEEF" stroke-opacity="0.7" stroke-width="2">
+    <line x1="230" y1="274" x2="570" y2="274"/>
+    <line x1="230" y1="294" x2="570" y2="294"/>
+    <line x1="230" y1="314" x2="570" y2="314"/>
+  </g>
+  <g stroke="#1E293B" stroke-width="6">
+    <line x1="280" y1="258" x2="280" y2="330"/>
+    <line x1="340" y1="258" x2="340" y2="330"/>
+    <line x1="400" y1="258" x2="400" y2="330"/>
+    <line x1="460" y1="258" x2="460" y2="330"/>
+    <line x1="520" y1="258" x2="520" y2="330"/>
+  </g>
+  <!-- Aerodynamic mushroom hood -->
+  <path d="M136 254 C150 165 256 112 400 112 C544 112 650 165 664 254 L636 274 H164 L136 254 Z" fill="url(#hood)" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Electric blue lip accent -->
+  <path d="M150 258 H650" stroke="#00AEEF" stroke-width="4" stroke-linecap="round"/>
+  <!-- Top motor cap -->
+  <ellipse cx="400" cy="116" rx="92" ry="20" fill="#475569" stroke="#0B1426" stroke-width="2"/>
+  <rect x="336" y="88" width="128" height="28" rx="6" fill="#0E1B33" stroke="#334155" stroke-width="1.5"/>
+  <!-- Corner markers -->
+  <path d="M40 60 V40 H60 M740 40 H760 V60 M40 540 V560 H60 M740 560 H760 V540" stroke="#0E1B33" stroke-opacity="0.22" stroke-width="2"/>
+</svg>
+

@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 220 62% 6%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 62% 6%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 62% 6%;
+
+    --primary: 218 59% 11%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 33% 95%;
+    --secondary-foreground: 218 59% 11%;
+
+    --muted: 210 29% 94%;
+    --muted-foreground: 215 16% 42%;
+
+    --accent: 196 100% 47%;
+    --accent-foreground: 220 62% 6%;
+
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 26% 87%;
+    --input: 214 26% 85%;
+    --ring: 196 100% 47%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-white font-sans text-navy-900 antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .industrial-section {
+    @apply py-16 md:py-24;
+  }
+
+  .industrial-container {
+    @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .tech-grid-dark {
+    background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .tech-grid-light {
+    background-image: linear-gradient(to right, rgba(14, 27, 51, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 27, 51, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .surface-dark {
+    @apply bg-navy-900 text-white;
+  }
+
+  .surface-graphite {
+    @apply bg-graphite-900 text-white;
+  }
+
+  .spec-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-graphite-500;
+  }
+
+  .spec-value {
+    @apply font-mono text-sm font-medium text-navy-900 tabular-nums;
+  }
+
+  .price-uzs {
+    @apply font-mono font-semibold tabular-nums tracking-tight;
+  }
+
+  .card-industrial {
+    @apply rounded-lg border border-graphite-200 bg-white transition-all duration-300 hover:border-electric-500/50 hover:shadow-industrial;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-500 focus-visible:ring-offset-2;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Print layout for order invoice and product specs */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #060d1a !important;
+  }
+
+  .print-container {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
+

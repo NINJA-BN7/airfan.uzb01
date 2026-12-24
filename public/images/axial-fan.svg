@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="casing" x1="200" y1="120" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B1426"/>
+    </linearGradient>
+    <linearGradient id="metalRim" x1="240" y1="100" x2="560" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="35%" stop-color="#334155"/>
+      <stop offset="70%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="cavity" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="75%" stop-color="#060D1A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#00AEEF" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#00AEEF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00AEEF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E1B33" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <!-- Floor shadow -->
+  <ellipse cx="400" cy="505" rx="220" ry="28" fill="#060D1A" fill-opacity="0.16"/>
+  <!-- Mounting feet -->
+  <path d="M225 462 L270 462 L285 495 L205 495 Z" fill="#0E1B33"/>
+  <path d="M530 462 L575 462 L595 495 L515 495 Z" fill="#0E1B33"/>
+  <rect x="200" y="488" width="90" height="10" rx="2" fill="#1E293B"/>
+  <rect x="510" y="488" width="90" height="10" rx="2" fill="#1E293B"/>
+  <!-- Cylindrical rear barrel -->
+  <ellipse cx="430" cy="295" rx="185" ry="185" fill="#0B1426"/>
+  <rect x="385" y="110" width="55" height="370" fill="url(#casing)"/>
+  <!-- Terminal box -->
+  <rect x="355" y="80" width="88" height="36" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="372" cy="98" r="4" fill="#00AEEF"/>
+  <rect x="384" y="94" width="44" height="8" rx="2" fill="#334155"/>
+  <!-- Front flange -->
+  <circle cx="388" cy="295" r="192" fill="url(#metalRim)" stroke="#0F172A" stroke-width="2"/>
+  <!-- Flange bolts -->
+  <g fill="#0B1426" stroke="#94A3B8" stroke-width="1">
+    <circle cx="388" cy="118" r="5"/><circle cx="476" cy="142" r="5"/><circle cx="541" cy="207" r="5"/>
+    <circle cx="565" cy="295" r="5"/><circle cx="541" cy="383" r="5"/><circle cx="476" cy="448" r="5"/>
+    <circle cx="388" cy="472" r="5"/><circle cx="300" cy="448" r="5"/><circle cx="235" cy="383" r="5"/>
+    <circle cx="211" cy="295" r="5"/><circle cx="235" cy="207" r="5"/><circle cx="300" cy="142" r="5"/>
+  </g>
+  <!-- Inner shroud -->
+  <circle cx="388" cy="295" r="158" fill="url(#cavity)"/>
+  <circle cx="388" cy="295" r="158" fill="url(#glow)"/>
+  <circle cx="388" cy="295" r="155" stroke="#00AEEF" stroke-opacity="0.7" stroke-width="2"/>
+  <!-- 7 precision axial impeller blades -->
+  <g transform="translate(388 295)">
+    <g transform="rotate(0)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <g transform="rotate(51.4)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <g transform="rotate(102.8)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <g transform="rotate(154.2)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <g transform="rotate(205.6)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <g transform="rotate(257)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <g transform="rotate(308.4)"><path d="M0 -18 C24 -52 52 -96 34 -144 C6 -148 -14 -126 -10 -78 C-8 -48 -4 -26 0 -18 Z" fill="url(#blade)" stroke="#0F172A" stroke-width="1.5"/></g>
+    <!-- Hub -->
+    <circle r="44" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+    <circle r="30" fill="#0B1426" stroke="#00AEEF" stroke-width="2"/>
+    <circle r="10" fill="#334155"/>
+    <g fill="#CBD5E1">
+      <circle cx="0" cy="-21" r="2.2"/><circle cx="18" cy="-10" r="2.2"/><circle cx="18" cy="10" r="2.2"/>
+      <circle cx="0" cy="21" r="2.2"/><circle cx="-18" cy="10" r="2.2"/><circle cx="-18" cy="-10" r="2.2"/>
+    </g>
+  </g>
+  <!-- Subtle technical corner markers -->
+  <path d="M40 60 V40 H60 M740 40 H760 V60 M40 540 V560 H60 M740 560 H760 V540" stroke="#0E1B33" stroke-opacity="0.22" stroke-width="2"/>
+</svg>
+

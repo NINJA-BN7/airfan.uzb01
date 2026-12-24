@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="200" y1="180" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="30%" stop-color="#1E293B"/>
+      <stop offset="70%" stop-color="#0E1B33"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="30%" stop-color="#334155"/>
+      <stop offset="75%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0E1B33" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <!-- Floor shadow -->
+  <ellipse cx="400" cy="492" rx="250" ry="24" fill="#060D1A" fill-opacity="0.15"/>
+  <!-- Mounting brackets -->
+  <path d="M290 420 L310 478 H346 L332 420 Z" fill="#0B1426"/>
+  <path d="M510 420 L490 478 H454 L468 420 Z" fill="#0B1426"/>
+  <rect x="285" y="472" width="230" height="14" rx="3" fill="#1E293B"/>
+  <!-- Left duct collar -->
+  <rect x="112" y="218" width="90" height="164" rx="4" fill="url(#pipe)" stroke="#0F172A" stroke-width="2"/>
+  <ellipse cx="112" cy="300" rx="26" ry="82" fill="#060D1A" stroke="#64748B" stroke-width="3"/>
+  <ellipse cx="112" cy="300" rx="18" ry="62" fill="#020617"/>
+  <!-- Right duct collar -->
+  <rect x="598" y="218" width="90" height="164" rx="4" fill="url(#pipe)" stroke="#0F172A" stroke-width="2"/>
+  <ellipse cx="688" cy="300" rx="26" ry="82" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+  <ellipse cx="688" cy="300" rx="18" ry="62" fill="#060D1A"/>
+  <!-- Central tapered acoustic casing -->
+  <path d="M198 218 L272 152 L528 152 L602 218 L602 382 L528 448 L272 448 L198 382 Z" fill="url(#body)" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Clamp bands -->
+  <rect x="266" y="148" width="16" height="304" rx="3" fill="#475569" stroke="#0B1426" stroke-width="1.5"/>
+  <rect x="518" y="148" width="16" height="304" rx="3" fill="#475569" stroke="#0B1426" stroke-width="1.5"/>
+  <!-- Electric blue airflow indicator seam -->
+  <rect x="282" y="297" width="236" height="6" rx="3" fill="#00AEEF"/>
+  <path d="M350 250 L440 250 L424 236 M440 250 L424 264" stroke="#00AEEF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- IP55 terminal box on top -->
+  <rect x="330" y="96" width="140" height="58" rx="6" fill="#0E1B33" stroke="#334155" stroke-width="2"/>
+  <rect x="348" y="112" width="104" height="26" rx="3" fill="#1E293B"/>
+  <circle cx="366" cy="125" r="5" fill="#00AEEF"/>
+  <rect x="382" y="121" width="54" height="8" rx="2" fill="#475569"/>
+  <!-- Cable gland -->
+  <rect x="468" y="118" width="18" height="14" rx="2" fill="#64748B"/>
+  <!-- Technical nameplate lines -->
+  <rect x="342" y="344" width="116" height="54" rx="4" fill="#060D1A" stroke="#334155" stroke-width="1.5"/>
+  <rect x="358" y="358" width="56" height="6" rx="1" fill="#00AEEF"/>
+  <rect x="358" y="372" width="84" height="5" rx="1" fill="#64748B"/>
+  <rect x="358" y="383" width="66" height="5" rx="1" fill="#475569"/>
+  <path d="M40 60 V40 H60 M740 40 H760 V60 M40 540 V560 H60 M740 560 H760 V540" stroke="#0E1B33" stroke-opacity="0.22" stroke-width="2"/>
+</svg>
+
