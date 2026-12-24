@@ -33,6 +33,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { FAQ_ITEMS } from '@/data/catalog';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { COMPANY_INFO, REGIONAL_BRANCHES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { submitInquiry } from '@/services/inquiryService';
@@ -53,6 +54,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function ContactsPage() {
+  const { s } = useSiteI18n();
   const [selectedBranchId, setSelectedBranchId] = useState<string>(REGIONAL_BRANCHES[0].id);
   const [sent, setSent] = useState(false);
 
@@ -104,10 +106,10 @@ export function ContactsPage() {
   return (
     <div className="bg-graphite-50 pb-16">
       <PageHero
-        eyebrow="Контакты и склады"
-        title="Свяжитесь с инженерным отделом AIRFAN"
-        description="Офис и центральный склад в Ташкенте, а также региональные представительства по всему Узбекистану. Отвечаем на запросы B2B и заявки на расчёт в течение 30 минут."
-        breadcrumbs={[{ label: 'Контакты' }]}
+        eyebrow={s.contacts.eyebrow}
+        title={s.contacts.title}
+        description={s.contacts.desc}
+        breadcrumbs={[{ label: s.nav.contacts }]}
       />
 
       <div className="industrial-container pt-10">
@@ -121,7 +123,7 @@ export function ContactsPage() {
               <Phone className="h-5 w-5" />
             </div>
             <div>
-              <div className="spec-label">Отдел продаж</div>
+              <div className="spec-label">{s.contacts.salesLabel}</div>
               <div className="mt-1 font-mono text-sm font-bold text-navy-950">{COMPANY_INFO.phone}</div>
               <div className="mt-0.5 text-xs text-graphite-500">Многоканальный</div>
             </div>
@@ -132,7 +134,7 @@ export function ContactsPage() {
               <Mail className="h-5 w-5" />
             </div>
             <div>
-              <div className="spec-label">Для заявок и КП</div>
+              <div className="spec-label">{s.contacts.emailLabel}</div>
               <div className="mt-1 text-sm font-bold text-navy-950">{COMPANY_INFO.email}</div>
               <div className="mt-0.5 text-xs text-graphite-500">Ответ до 1 раб. дня</div>
             </div>
@@ -143,7 +145,7 @@ export function ContactsPage() {
               <Clock className="h-5 w-5" />
             </div>
             <div>
-              <div className="spec-label">График работы</div>
+              <div className="spec-label">{s.contacts.scheduleLabel}</div>
               <div className="mt-1 text-sm font-bold text-navy-950">Пн–Сб: 09:00–18:00</div>
               <div className="mt-0.5 text-xs text-graphite-500">Вс: выходной</div>
             </div>
@@ -154,7 +156,7 @@ export function ContactsPage() {
               <Warehouse className="h-5 w-5" />
             </div>
             <div>
-              <div className="spec-label">Центральный склад</div>
+              <div className="spec-label">{s.contacts.warehouseLabel}</div>
               <div className="mt-1 text-sm font-bold text-navy-950">2 400 м² · Сергели</div>
               <div className="mt-0.5 text-xs text-graphite-500">Самовывоз и погрузка</div>
             </div>
@@ -166,8 +168,8 @@ export function ContactsPage() {
           {/* Branches Selector */}
           <div className="space-y-4 lg:col-span-6">
             <div className="rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
-              <h2 className="font-display text-2xl font-extrabold text-navy-950">Филиалы и склады</h2>
-              <p className="mt-1 text-sm text-graphite-600">Выберите город для просмотра адреса и графика отгрузки.</p>
+              <h2 className="font-display text-2xl font-extrabold text-navy-950">{s.contacts.branchesTitle}</h2>
+              <p className="mt-1 text-sm text-graphite-600">{s.contacts.branchesDesc}</p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {REGIONAL_BRANCHES.map((item) => (
@@ -232,7 +234,7 @@ export function ContactsPage() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" asChild>
                     <a href={mapUrl} target="_blank" rel="noreferrer">
-                      Открыть на карте
+                      {s.contacts.openMap}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </Button>
@@ -279,9 +281,9 @@ export function ContactsPage() {
                 </div>
               ) : (
                 <>
-                  <h2 className="font-display text-2xl font-extrabold text-navy-950">Обратная связь</h2>
+                  <h2 className="font-display text-2xl font-extrabold text-navy-950">{s.contacts.formTitle}</h2>
                   <p className="mt-1 text-sm text-graphite-600">
-                    Оставьте заявку на подбор оборудования, расчёт КП или сервисное обслуживание.
+                    {s.contacts.formDesc}
                   </p>
 
                   <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
@@ -348,7 +350,7 @@ export function ContactsPage() {
                       ) : (
                         <>
                           <Send className="h-4 w-4" />
-                          Отправить заявку
+                          {s.contacts.sendBtn}
                         </>
                       )}
                     </Button>
@@ -362,9 +364,9 @@ export function ContactsPage() {
         {/* FAQ */}
         <section className="mt-14 rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm md:p-8">
           <div className="mb-6">
-            <div className="spec-label mb-1 text-electric-600">Частые вопросы</div>
+            <div className="spec-label mb-1 text-electric-600">{s.contacts.faqEyebrow}</div>
             <h2 className="font-display text-2xl font-extrabold text-navy-950 md:text-3xl">
-              Условия поставки, оплаты и гарантии
+              {s.contacts.faqTitle}
             </h2>
           </div>
 

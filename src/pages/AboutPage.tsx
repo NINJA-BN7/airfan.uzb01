@@ -13,6 +13,7 @@ import {
 import { PageHero } from '@/components/shared/PageHero';
 import type { LayoutOutletContext } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { COMPANY_INFO, REGIONAL_BRANCHES } from '@/lib/constants';
 
 const MILESTONES = [
@@ -58,17 +59,18 @@ const CERTIFICATES = [
 
 export function AboutPage() {
   const { openQuoteModal } = useOutletContext<LayoutOutletContext>();
+  const { s } = useSiteI18n();
 
   return (
     <div className="bg-white">
       <PageHero
-        eyebrow="О компании"
-        title="AIRFAN — промышленный стандарт вентиляции в Узбекистане"
+        eyebrow={s.about.eyebrow}
+        title={s.about.title}
         description={`С ${COMPANY_INFO.foundedYear} года проектируем, поставляем и обслуживаем надёжные системы воздухообмена для заводов, логистических терминалов, ТРЦ и объектов HoReCa.`}
-        breadcrumbs={[{ label: 'О компании' }]}
+        breadcrumbs={[{ label: s.about.eyebrow }]}
       >
         <Button variant="electric" size="lg" onClick={() => openQuoteModal()}>
-          Обсудить проект
+          {s.about.cta}
           <ArrowRight className="h-4 w-4" />
         </Button>
       </PageHero>
@@ -77,9 +79,9 @@ export function AboutPage() {
       <section className="industrial-section">
         <div className="industrial-container grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 lg:col-span-6">
-            <div className="spec-label text-electric-600">Наша миссия</div>
+            <div className="spec-label text-electric-600">{s.about.missionLabel}</div>
             <h2 className="font-display text-3xl font-extrabold text-navy-950 md:text-4xl">
-              Энергоэффективный воздух для современного бизнеса
+              {s.about.missionTitle}
             </h2>
             <p className="text-sm leading-relaxed text-graphite-600 md:text-base">
               Мы создаём решения, которые снижают эксплуатационные расходы предприятий до 35% и стабильно работают в жарком резко континентальном климате Центральной Азии при температурах от −30 до +65 °C.
@@ -154,9 +156,9 @@ export function AboutPage() {
       <section className="industrial-section">
         <div className="industrial-container">
           <div className="mb-10 max-w-2xl">
-            <div className="spec-label mb-2 text-electric-600">История развития</div>
+            <div className="spec-label mb-2 text-electric-600">{s.about.historyLabel}</div>
             <h2 className="font-display text-3xl font-extrabold text-navy-950 md:text-4xl">
-              Путь от поставщика до технологического партнёра
+              {s.about.historyTitle}
             </h2>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -181,9 +183,9 @@ export function AboutPage() {
         <div className="industrial-container">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <div className="spec-label mb-2 text-electric-400">Сертификация</div>
+              <div className="spec-label mb-2 text-electric-400">{s.about.certsLabel}</div>
               <h2 className="font-display text-3xl font-extrabold text-white md:text-4xl">
-                Подтверждённые стандарты качества
+                {s.about.certsTitle}
               </h2>
             </div>
             <Award className="hidden h-10 w-10 text-electric-400 md:block" />
@@ -206,7 +208,7 @@ export function AboutPage() {
             <div className="flex items-center gap-3">
               <Globe2 className="h-6 w-6 text-electric-400" />
               <div className="text-sm text-slate-300">
-                Региональные склады в городах:{' '}
+                {s.about.branchesPrefix}{' '}
                 <strong className="text-white">
                   {REGIONAL_BRANCHES.map((b) => b.city.split(' ')[0]).join(', ')}
                 </strong>
@@ -214,10 +216,10 @@ export function AboutPage() {
             </div>
             <div className="flex gap-3">
               <Button variant="electric" asChild>
-                <Link to="/catalog">Открыть каталог</Link>
+                <Link to="/catalog">{s.notFound.toCatalog}</Link>
               </Button>
               <Button variant="outlineLight" asChild>
-                <Link to="/contacts">Наши контакты</Link>
+                <Link to="/contacts">{s.nav.contacts}</Link>
               </Button>
             </div>
           </div>

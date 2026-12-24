@@ -3,6 +3,7 @@ import { ArrowRight, Check, ShoppingCart, Shield, Wind, Zap, Volume2 } from 'luc
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/CartContext';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { formatNumber, formatUZS } from '@/lib/format';
 import { getProductImageClass, getProductImageFrameClass } from '@/lib/media';
 import type { Product } from '@/types/database';
@@ -15,6 +16,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
   const { addItem, getItemQuantity } = useCart();
+  const { s } = useSiteI18n();
   const inCartQty = getItemQuantity(product.id);
   const discountPercent =
     product.oldPriceUzs && product.oldPriceUzs > product.priceUzs
@@ -60,7 +62,7 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
                 )}
               >
                 <span className={cn('h-1.5 w-1.5 rounded-full', product.inStock ? 'bg-emerald-500' : 'bg-amber-500')} />
-                {product.inStock ? `В наличии (${product.stockQty} шт.)` : 'Под заказ'}
+                {product.inStock ? `${s.product.inStock} (${product.stockQty})` : s.product.onOrder}
               </span>
             </div>
 
@@ -106,7 +108,7 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" asChild>
                 <Link to={`/product/${product.slug}`}>
-                  Подробнее
+                  {s.product.details}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>
@@ -114,12 +116,12 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
                 {inCartQty > 0 ? (
                   <>
                     <Check className="h-3.5 w-3.5" />
-                    В корзине ({inCartQty})
+                    {s.product.inCart} ({inCartQty})
                   </>
                 ) : (
                   <>
                     <ShoppingCart className="h-3.5 w-3.5" />
-                    В корзину
+                    {s.product.addToCart}
                   </>
                 )}
               </Button>
@@ -164,7 +166,7 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
             )}
           >
             <span className={cn('h-1.5 w-1.5 rounded-full', product.inStock ? 'bg-emerald-500' : 'bg-amber-500')} />
-            {product.inStock ? 'В наличии' : 'Под заказ'}
+            {product.inStock ? s.product.inStock : s.product.onOrder}
           </span>
         </div>
 
@@ -181,13 +183,13 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
         {/* Key industrial specs strip */}
         <div className="mt-4 grid grid-cols-2 gap-2 rounded-md border border-graphite-100 bg-graphite-50 p-2.5 text-xs">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-500">Расход</div>
+            <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-500">{s.product.airflow}</div>
             <div className="mt-0.5 font-mono font-semibold text-navy-900">
               {product.specs.airflowM3h > 0 ? `${formatNumber(product.specs.airflowM3h)} м³/ч` : `${product.specs.frequencyHz}`}
             </div>
           </div>
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-500">Мощность</div>
+            <div className="font-mono text-[10px] uppercase tracking-wider text-graphite-500">{s.product.power}</div>
             <div className="mt-0.5 font-mono font-semibold text-navy-900">{product.specs.powerKw} кВт</div>
           </div>
         </div>
@@ -202,7 +204,7 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
               )}
               <div className="price-uzs text-lg font-bold text-navy-950">{formatUZS(product.priceUzs)}</div>
             </div>
-            <span className="text-[10px] uppercase tracking-wider text-graphite-400">с НДС 12%</span>
+            <span className="text-[10px] uppercase tracking-wider text-graphite-400">{s.product.withVat}</span>
           </div>
 
           <div className="grid grid-cols-[1fr_auto] gap-2">
@@ -215,12 +217,12 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
               {inCartQty > 0 ? (
                 <>
                   <Check className="h-4 w-4" />
-                  В корзине ({inCartQty})
+                  {s.product.inCart} ({inCartQty})
                 </>
               ) : (
                 <>
                   <ShoppingCart className="h-4 w-4" />
-                  В корзину
+                  {s.product.addToCart}
                 </>
               )}
             </Button>

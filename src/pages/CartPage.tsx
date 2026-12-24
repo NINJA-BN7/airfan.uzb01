@@ -15,11 +15,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/CartContext';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { DELIVERY_OPTIONS } from '@/lib/constants';
-import { formatUZS, pluralizeRu } from '@/lib/format';
+import { formatUZS } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 export function CartPage() {
+  const { s } = useSiteI18n();
   const {
     items,
     totalItems,
@@ -56,14 +58,14 @@ export function CartPage() {
   return (
     <div className="min-h-[75vh] bg-graphite-50 pb-16">
       <PageHero
-        eyebrow="Корзина заказа"
-        title="Ваша спецификация AIRFAN"
+        eyebrow={s.cart.eyebrow}
+        title={s.cart.title}
         description={
           totalItems > 0
-            ? `${totalItems} ${pluralizeRu(totalItems, 'единица', 'единицы', 'единиц')} оборудования готово к расчёту и оформлению.`
-            : 'Добавьте промышленные вентиляторы и автоматику из каталога.'
+            ? `${s.cart.itemsInOrder}: ${totalItems}`
+            : s.cart.emptyDesc
         }
-        breadcrumbs={[{ label: 'Корзина' }]}
+        breadcrumbs={[{ label: s.nav.cart }]}
       />
 
       <div className="industrial-container pt-8">
@@ -72,13 +74,13 @@ export function CartPage() {
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-graphite-100 text-graphite-400">
               <ShoppingBag className="h-10 w-10" />
             </div>
-            <h2 className="font-display text-2xl font-extrabold text-navy-950">Корзина пока пуста</h2>
+            <h2 className="font-display text-2xl font-extrabold text-navy-950">{s.cart.emptyTitle}</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-graphite-600">
-              Перейдите в каталог, чтобы выбрать осевые, радиальные, канальные или крышные вентиляторы с актуальными ценами в UZS.
+              {s.cart.emptyDesc}
             </p>
             <Button variant="electric" size="lg" className="mt-7" asChild>
               <Link to="/catalog">
-                Перейти в каталог
+                {s.cart.goCatalog}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -89,7 +91,7 @@ export function CartPage() {
             <div className="space-y-4 lg:col-span-8">
               <div className="flex items-center justify-between rounded-xl border border-graphite-200 bg-white px-5 py-3 text-sm">
                 <span className="font-semibold text-navy-900">
-                  Позиции в заказе ({items.length})
+                  {s.cart.itemsInOrder} ({items.length})
                 </span>
                 <button
                   type="button"
@@ -97,7 +99,7 @@ export function CartPage() {
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:underline"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  Очистить корзину
+                  {s.cart.clearCart}
                 </button>
               </div>
 
@@ -125,7 +127,7 @@ export function CartPage() {
                         {product.name}
                       </Link>
                       <div className="mt-1 price-uzs text-sm text-graphite-600">
-                        {formatUZS(product.priceUzs)} / шт.
+                        {formatUZS(product.priceUzs)} / {s.cart.perUnit}
                       </div>
                     </div>
 
@@ -183,7 +185,7 @@ export function CartPage() {
               <div className="rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
                 <div className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-navy-950">
                   <Truck className="h-5 w-5 text-electric-600" />
-                  Способ получения заказа
+                  {s.cart.deliveryMethod}
                 </div>
                 <div className="grid gap-3 md:grid-cols-3">
                   {DELIVERY_OPTIONS.map((option) => {
@@ -207,7 +209,7 @@ export function CartPage() {
                         <div className="mt-3 flex items-center justify-between border-t border-graphite-200/70 pt-2 text-xs">
                           <span className="text-graphite-500">{option.eta}</span>
                           <span className="font-mono font-bold text-navy-950">
-                            {option.price === 0 || isFreeByThreshold ? 'Бесплатно' : formatUZS(option.price)}
+                            {option.price === 0 || isFreeByThreshold ? s.cart.free : formatUZS(option.price)}
                           </span>
                         </div>
                       </button>
@@ -220,13 +222,13 @@ export function CartPage() {
             {/* Order Summary */}
             <aside className="lg:col-span-4">
               <div className="sticky top-[132px] space-y-5 rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
-                <h2 className="font-display text-xl font-extrabold text-navy-950">Итого по заказу</h2>
+                <h2 className="font-display text-xl font-extrabold text-navy-950">{s.cart.summaryTitle}</h2>
 
                 {/* Promo Code */}
                 <div className="space-y-2">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-graphite-700">
                     <Tag className="h-3.5 w-3.5 text-electric-600" />
-                    Промокод (OPT5 или AIRFAN10)
+                    {s.cart.promoHint}
                   </div>
                   {promoCode ? (
                     <div className="flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs">
@@ -245,11 +247,11 @@ export function CartPage() {
                       <Input
                         value={promoInput}
                         onChange={(e) => setPromoInput(e.target.value)}
-                        placeholder="Введите промокод"
+                        placeholder={s.cart.promoPlaceholder}
                         className="h-10 uppercase"
                       />
                       <Button type="submit" variant="outline" className="h-10 shrink-0">
-                        Применить
+                        {s.cart.apply}
                       </Button>
                     </form>
                   )}
@@ -273,19 +275,19 @@ export function CartPage() {
 
                 <div className="space-y-2.5 text-sm">
                   <div className="flex justify-between text-graphite-600">
-                    <span>Оборудование ({totalItems} шт.)</span>
+                    <span>{s.cart.equipment} ({totalItems})</span>
                     <span className="price-uzs font-medium text-navy-900">{formatUZS(subtotalUzs)}</span>
                   </div>
                   {discountUzs > 0 && (
                     <div className="flex justify-between text-emerald-700">
-                      <span>Скидка ({promoCode})</span>
+                      <span>{s.cart.discount} ({promoCode})</span>
                       <span className="price-uzs font-semibold">−{formatUZS(discountUzs)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-graphite-600">
-                    <span>Доставка</span>
+                    <span>{s.cart.delivery}</span>
                     <span className="price-uzs font-medium text-navy-900">
-                      {deliveryUzs === 0 ? 'Бесплатно' : formatUZS(deliveryUzs)}
+                      {deliveryUzs === 0 ? s.cart.free : formatUZS(deliveryUzs)}
                     </span>
                   </div>
                 </div>
@@ -294,21 +296,21 @@ export function CartPage() {
 
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <div className="font-semibold text-navy-900">К оплате</div>
-                    <div className="text-[11px] text-graphite-500">Включая НДС 12%</div>
+                    <div className="font-semibold text-navy-900">{s.cart.toPay}</div>
+                    <div className="text-[11px] text-graphite-500">{s.cart.inclVat}</div>
                   </div>
                   <div className="price-uzs text-2xl font-extrabold text-navy-950">{formatUZS(totalUzs)}</div>
                 </div>
 
                 <Button variant="electric" size="xl" className="w-full" asChild>
                   <Link to="/checkout">
-                    Перейти к оформлению
+                    {s.cart.checkoutBtn}
                     <ArrowRight className="h-5 w-5" />
                   </Link>
                 </Button>
 
                 <Button variant="outline" size="default" className="w-full" asChild>
-                  <Link to="/catalog">Продолжить подбор</Link>
+                  <Link to="/catalog">{s.cart.continueShopping}</Link>
                 </Button>
               </div>
             </aside>

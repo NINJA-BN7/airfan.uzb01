@@ -28,6 +28,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { useCart } from '@/context/CartContext';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { DELIVERY_OPTIONS, PAYMENT_OPTIONS, UZBEKISTAN_REGIONS } from '@/lib/constants';
 import { formatUZS } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -83,6 +84,7 @@ type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
 export function CheckoutPage() {
   const navigate = useNavigate();
+  const { s } = useSiteI18n();
   const {
     items,
     subtotalUzs,
@@ -178,13 +180,13 @@ export function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="min-h-[70vh] bg-graphite-50 pb-16">
-        <PageHero eyebrow="Оформление заказа" title="Оформление недоступно" breadcrumbs={[{ label: 'Оформление заказа' }]} />
+        <PageHero eyebrow={s.checkout.eyebrow} title={s.checkout.emptyTitle} breadcrumbs={[{ label: s.checkout.eyebrow }]} />
         <div className="industrial-container pt-12">
           <div className="rounded-2xl border border-graphite-200 bg-white px-6 py-16 text-center shadow-sm">
-            <h2 className="font-display text-2xl font-bold text-navy-950">В корзине нет товаров</h2>
-            <p className="mt-2 text-sm text-graphite-600">Сначала добавьте оборудование из каталога AIRFAN.</p>
+            <h2 className="font-display text-2xl font-bold text-navy-950">{s.checkout.emptyTitle}</h2>
+            <p className="mt-2 text-sm text-graphite-600">{s.checkout.emptyDesc}</p>
             <Button variant="electric" className="mt-6" asChild>
-              <Link to="/catalog">Открыть каталог</Link>
+              <Link to="/catalog">{s.cart.goCatalog}</Link>
             </Button>
           </div>
         </div>
@@ -195,12 +197,12 @@ export function CheckoutPage() {
   return (
     <div className="bg-graphite-50 pb-16">
       <PageHero
-        eyebrow="Оформление заказа"
-        title="Оформление заявки и счёта"
-        description="Поддерживаем заказы от физических лиц и юридических лиц (B2B) с выставлением официального счёта и НДС 12%."
+        eyebrow={s.checkout.eyebrow}
+        title={s.checkout.title}
+        description={s.checkout.desc}
         breadcrumbs={[
-          { label: 'Корзина', href: '/cart' },
-          { label: 'Оформление заказа' },
+          { label: s.nav.cart, href: '/cart' },
+          { label: s.checkout.eyebrow },
         ]}
       />
 
@@ -210,13 +212,13 @@ export function CheckoutPage() {
           <div className="space-y-6 lg:col-span-8">
             {/* Step 1: Customer Type & Contacts */}
             <section className="rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
-              <h2 className="font-display text-xl font-extrabold text-navy-950">1. Покупатель и контакты</h2>
+              <h2 className="font-display text-xl font-extrabold text-navy-950">{s.checkout.step1}</h2>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {(
                   [
-                    { id: 'business', title: 'Юридическое лицо (B2B)', desc: 'Договор, счёт с НДС 12%, ЭСФ', icon: Building2 },
-                    { id: 'individual', title: 'Физическое лицо', desc: 'Быстрый заказ по паспорту / чеку', icon: User },
+                    { id: 'business', title: s.checkout.business, desc: s.checkout.businessDesc, icon: Building2 },
+                    { id: 'individual', title: s.checkout.individual, desc: s.checkout.individualDesc, icon: User },
                   ] as const
                 ).map((type) => {
                   const Icon = type.icon;
@@ -252,17 +254,17 @@ export function CheckoutPage() {
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:col-span-2">
-                  <Label htmlFor="fullName">ФИО контактного лица *</Label>
+                  <Label htmlFor="fullName">{s.checkout.fullName}</Label>
                   <Input id="fullName" placeholder="Рустам Исмаилов" {...register('fullName')} />
                   {errors.fullName && <p className="text-xs text-red-600">{errors.fullName.message}</p>}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="phone">Телефон *</Label>
+                  <Label htmlFor="phone">{s.checkout.phone}</Label>
                   <Input id="phone" placeholder="+998 90 123 45 67" {...register('phone')} />
                   {errors.phone && <p className="text-xs text-red-600">{errors.phone.message}</p>}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="email">Email *</Label>
+                  <Label htmlFor="email">{s.checkout.email}</Label>
                   <Input id="email" type="email" placeholder="zakupki@company.uz" {...register('email')} />
                   {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
                 </div>
@@ -271,17 +273,17 @@ export function CheckoutPage() {
               {customerType === 'business' && (
                 <div className="mt-5 grid gap-4 rounded-xl border border-graphite-200 bg-graphite-50 p-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="companyName">Наименование организации *</Label>
+                    <Label htmlFor="companyName">{s.checkout.companyName}</Label>
                     <Input id="companyName" placeholder="ООО «ТехноСтрой»" {...register('companyName')} />
                     {errors.companyName && <p className="text-xs text-red-600">{errors.companyName.message}</p>}
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="inn">ИНН (9 цифр) *</Label>
+                    <Label htmlFor="inn">{s.checkout.inn}</Label>
                     <Input id="inn" maxLength={9} placeholder="305481920" {...register('inn')} />
                     {errors.inn && <p className="text-xs text-red-600">{errors.inn.message}</p>}
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
-                    <Label htmlFor="legalAddress">Юридический адрес (для договора)</Label>
+                    <Label htmlFor="legalAddress">{s.checkout.legalAddress}</Label>
                     <Input id="legalAddress" placeholder="г. Ташкент, Мирзо-Улугбекский р-н..." {...register('legalAddress')} />
                   </div>
                 </div>
@@ -292,7 +294,7 @@ export function CheckoutPage() {
             <section className="rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
               <div className="flex items-center gap-2">
                 <Truck className="h-5 w-5 text-electric-600" />
-                <h2 className="font-display text-xl font-extrabold text-navy-950">2. Доставка и адрес</h2>
+                <h2 className="font-display text-xl font-extrabold text-navy-950">{s.checkout.step2}</h2>
               </div>
 
               <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -315,7 +317,7 @@ export function CheckoutPage() {
                       <div className="text-sm font-bold text-navy-950">{option.title}</div>
                       <div className="mt-1 flex-1 text-xs text-graphite-600">{option.eta}</div>
                       <div className="mt-2 font-mono text-xs font-bold text-navy-950">
-                        {option.price === 0 || isFreeByThreshold ? 'Бесплатно' : formatUZS(option.price)}
+                        {option.price === 0 || isFreeByThreshold ? s.cart.free : formatUZS(option.price)}
                       </div>
                     </button>
                   );
@@ -324,7 +326,7 @@ export function CheckoutPage() {
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label>Регион / область *</Label>
+                  <Label>{s.checkout.region}</Label>
                   <Select value={region} onValueChange={(v) => setValue('region', v, { shouldValidate: true })}>
                     <SelectTrigger>
                       <SelectValue />
@@ -342,7 +344,7 @@ export function CheckoutPage() {
 
                 {deliveryMethod !== 'pickup' && (
                   <div className="space-y-1.5">
-                    <Label htmlFor="address">Адрес объекта / склада *</Label>
+                    <Label htmlFor="address">{s.checkout.address}</Label>
                     <Input id="address" placeholder="Улица, дом, ориентир" {...register('address')} />
                     {errors.address && <p className="text-xs text-red-600">{errors.address.message}</p>}
                   </div>
@@ -354,7 +356,7 @@ export function CheckoutPage() {
             <section className="rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
               <div className="flex items-center gap-2">
                 <CreditCard className="h-5 w-5 text-electric-600" />
-                <h2 className="font-display text-xl font-extrabold text-navy-950">3. Способ оплаты</h2>
+                <h2 className="font-display text-xl font-extrabold text-navy-950">{s.checkout.step3}</h2>
               </div>
 
               <div className="mt-4 space-y-2.5">
@@ -390,7 +392,7 @@ export function CheckoutPage() {
               </div>
 
               <div className="mt-5 space-y-1.5">
-                <Label htmlFor="comment">Комментарий к заказу</Label>
+                <Label htmlFor="comment">{s.checkout.comment}</Label>
                 <Textarea
                   id="comment"
                   rows={3}
@@ -404,7 +406,7 @@ export function CheckoutPage() {
           {/* Right Summary Sidebar */}
           <aside className="lg:col-span-4">
             <div className="sticky top-[132px] rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
-              <h3 className="font-display text-lg font-extrabold text-navy-950">Состав заказа</h3>
+              <h3 className="font-display text-lg font-extrabold text-navy-950">{s.checkout.summaryTitle}</h3>
 
               <div className="mt-4 max-h-72 divide-y divide-graphite-100 overflow-y-auto pr-1">
                 {items.map(({ product, quantity }) => (
@@ -431,19 +433,19 @@ export function CheckoutPage() {
 
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between text-graphite-600">
-                  <span>Сумма товаров</span>
+                  <span>{s.cart.equipment}</span>
                   <span className="price-uzs font-medium text-navy-900">{formatUZS(subtotalUzs)}</span>
                 </div>
                 {discountUzs > 0 && (
                   <div className="flex justify-between text-emerald-700">
-                    <span>Скидка ({promoCode})</span>
+                    <span>{s.cart.discount} ({promoCode})</span>
                     <span className="price-uzs font-semibold">−{formatUZS(discountUzs)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-graphite-600">
-                  <span>Доставка</span>
+                  <span>{s.cart.delivery}</span>
                   <span className="price-uzs font-medium text-navy-900">
-                    {deliveryUzs === 0 ? 'Бесплатно' : formatUZS(deliveryUzs)}
+                    {deliveryUzs === 0 ? s.cart.free : formatUZS(deliveryUzs)}
                   </span>
                 </div>
               </div>
@@ -451,7 +453,7 @@ export function CheckoutPage() {
               <Separator className="my-4" />
 
               <div className="flex items-baseline justify-between">
-                <span className="font-bold text-navy-900">Итого к оплате</span>
+                <span className="font-bold text-navy-900">{s.cart.toPay}</span>
                 <span className="price-uzs text-2xl font-extrabold text-navy-950">{formatUZS(totalUzs)}</span>
               </div>
 
@@ -465,12 +467,12 @@ export function CheckoutPage() {
                 {submitting ? (
                   <>
                     <Loader2 className="h-5 w-5 animate-spin" />
-                    Оформление...
+                    {s.checkout.submitting}
                   </>
                 ) : (
                   <>
                     <CheckCircle2 className="h-5 w-5" />
-                    Подтвердить заказ
+                    {s.checkout.submit}
                   </>
                 )}
               </Button>
@@ -478,7 +480,7 @@ export function CheckoutPage() {
               <Button variant="ghost" size="sm" className="mt-2 w-full" asChild>
                 <Link to="/cart">
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  Вернуться в корзину
+                  {s.checkout.backToCart}
                 </Link>
               </Button>
 

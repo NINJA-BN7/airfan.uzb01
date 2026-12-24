@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Home } from 'lucide-react';
+import { Home, ChevronRight } from 'lucide-react';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { cn } from '@/lib/utils';
 
 export interface BreadcrumbItem {
@@ -15,6 +16,7 @@ interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items, variant = 'light', className }: BreadcrumbsProps) {
   const isDark = variant === 'dark';
+  const { s } = useSiteI18n();
 
   return (
     <nav aria-label="Хлебные крошки" className={cn('flex flex-wrap items-center gap-1.5 text-xs', className)}>
@@ -26,7 +28,7 @@ export function Breadcrumbs({ items, variant = 'light', className }: Breadcrumbs
         )}
       >
         <Home className="h-3.5 w-3.5" />
-        <span>Главная</span>
+        <span>{s.nav.home}</span>
       </Link>
 
       {items.map((item, idx) => {

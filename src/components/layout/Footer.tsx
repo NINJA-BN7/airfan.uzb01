@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { AirfanLogo } from '@/components/brand/AirfanLogo';
 import { Button } from '@/components/ui/button';
 import { SEED_CATEGORIES } from '@/data/catalog';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { COMPANY_INFO } from '@/lib/constants';
 
 interface FooterProps {
@@ -10,6 +11,7 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenQuote }: FooterProps) {
+  const { s, getCategoryName } = useSiteI18n();
   const year = new Date().getFullYear();
 
   return (
@@ -18,22 +20,20 @@ export function Footer({ onOpenQuote }: FooterProps) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link to="/" aria-label="AIRFAN — на главную">
+            <Link to="/" aria-label="AIRFAN">
               <AirfanLogo variant="light" showTagline />
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
-              Промышленное и коммерческое вентиляционное оборудование с инженерным подбором, официальной гарантией и отгрузкой со склада в Ташкенте.
-            </p>
+            <p className="text-sm leading-relaxed text-slate-400">{s.footer.blurb}</p>
             <div className="inline-flex items-center gap-2 rounded border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200">
               <ShieldCheck className="h-4 w-4 text-electric-400" />
-              ISO 9001:2015 · CE · Работаем с НДС 12%
+              ISO 9001:2015 · CE · {s.product.withVat}
             </div>
           </div>
 
           {/* Categories */}
           <div>
             <h4 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">
-              Каталог оборудования
+              {s.footer.catalogTitle}
             </h4>
             <ul className="space-y-2.5 text-sm">
               {SEED_CATEGORIES.map((category) => (
@@ -42,7 +42,7 @@ export function Footer({ onOpenQuote }: FooterProps) {
                     to={`/catalog?category=${category.slug}`}
                     className="transition-colors hover:text-electric-400"
                   >
-                    {category.name}
+                    {getCategoryName(category.slug, category.name)}
                   </Link>
                 </li>
               ))}
@@ -52,27 +52,27 @@ export function Footer({ onOpenQuote }: FooterProps) {
           {/* Company Navigation */}
           <div>
             <h4 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">
-              Компания и сервис
+              {s.footer.companyTitle}
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/catalog" className="transition-colors hover:text-electric-400">
-                  Весь каталог вентиляторов
+                  {s.footer.allModels}
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="transition-colors hover:text-electric-400">
-                  О компании AIRFAN
+                  {s.footer.aboutLink}
                 </Link>
               </li>
               <li>
                 <Link to="/contacts" className="transition-colors hover:text-electric-400">
-                  Региональные склады и контакты
+                  {s.footer.branchesLink}
                 </Link>
               </li>
               <li>
                 <Link to="/cart" className="transition-colors hover:text-electric-400">
-                  Корзина и расчёт заказа
+                  {s.footer.cartLink}
                 </Link>
               </li>
               <li>
@@ -81,7 +81,7 @@ export function Footer({ onOpenQuote }: FooterProps) {
                   onClick={onOpenQuote}
                   className="inline-flex items-center gap-1 text-electric-400 transition-colors hover:text-electric-300"
                 >
-                  Запросить коммерческое предложение
+                  {s.footer.quoteLink}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </li>
@@ -91,7 +91,7 @@ export function Footer({ onOpenQuote }: FooterProps) {
           {/* Contacts */}
           <div className="space-y-4">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Отдел B2B-продаж
+              {s.footer.salesTitle}
             </h4>
             <div className="space-y-3 text-sm">
               <a
@@ -117,7 +117,7 @@ export function Footer({ onOpenQuote }: FooterProps) {
               </div>
             </div>
             <Button variant="electric" size="sm" onClick={onOpenQuote} className="w-full">
-              Инженерный подбор оборудования
+              {s.footer.engineeringCta}
             </Button>
           </div>
         </div>
@@ -127,18 +127,17 @@ export function Footer({ onOpenQuote }: FooterProps) {
       <div className="border-t border-white/10 bg-navy-950">
         <div className="industrial-container flex flex-col items-start justify-between gap-3 py-5 text-xs text-slate-500 sm:flex-row sm:items-center">
           <div>
-            © {year} {COMPANY_INFO.legalName}. Все права защищены. ИНН: {COMPANY_INFO.inn}
+            © {year} {COMPANY_INFO.legalName}. {s.footer.rights} ИНН: {COMPANY_INFO.inn}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span>Цены указаны в UZS с учётом НДС 12%</span>
+            <span>{s.footer.vatNote}</span>
             <Link to="/admin" className="font-mono text-slate-400 transition-colors hover:text-electric-400">
               Admin
             </Link>
-            <span className="font-mono text-slate-600">AIRFAN v2.0</span>
+            <span className="font-mono text-slate-600">AIRFAN v2.1</span>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

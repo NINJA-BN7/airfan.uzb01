@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/CartContext';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { SEED_PRODUCTS } from '@/data/catalog';
 import { formatNumber, formatUZS } from '@/lib/format';
 import { getProductImageClass, getProductImageFrameClass } from '@/lib/media';
@@ -38,6 +39,7 @@ export function ProductDetailPage() {
   const navigate = useNavigate();
   const { openQuoteModal } = useOutletContext<LayoutOutletContext>();
   const { addItem } = useCart();
+  const { s, getCategoryName } = useSiteI18n();
 
   const [product, setProduct] = useState<Product | null>(() =>
     SEED_PRODUCTS.find((item) => item.slug === slug) ?? null
@@ -81,14 +83,14 @@ export function ProductDetailPage() {
   if (!product) {
     return (
       <div className="industrial-container py-24 text-center">
-        <h1 className="font-display text-3xl font-extrabold text-navy-900">Модель не найдена</h1>
+        <h1 className="font-display text-3xl font-extrabold text-navy-900">{s.product.notFound}</h1>
         <p className="mt-2 text-sm text-graphite-600">
-          Возможно, позиция была снята с производства или ссылка устарела.
+          {s.notFound.desc}
         </p>
         <Button variant="electric" className="mt-6" asChild>
           <Link to="/catalog">
             <ArrowLeft className="h-4 w-4" />
-            Вернуться в каталог
+            {s.product.backToCatalog}
           </Link>
         </Button>
       </div>
@@ -163,8 +165,8 @@ export function ProductDetailPage() {
         <div className="industrial-container py-4">
           <Breadcrumbs
             items={[
-              { label: 'Каталог', href: '/catalog' },
-              { label: product.categoryName, href: `/catalog?category=${product.categorySlug}` },
+              { label: s.nav.catalog, href: '/catalog' },
+              { label: getCategoryName(product.categorySlug, product.categoryName), href: `/catalog?category=${product.categorySlug}` },
               { label: product.name },
             ]}
           />
@@ -236,7 +238,7 @@ export function ProductDetailPage() {
               {product.specs.airflowM3h > 0 && (
                 <div className="rounded-lg border border-graphite-200 bg-graphite-50 p-3">
                   <Wind className="mb-1 h-4 w-4 text-electric-600" />
-                  <div className="font-mono text-[10px] uppercase text-graphite-500">Расход</div>
+                  <div className="font-mono text-[10px] uppercase text-graphite-500">{s.product.airflow}</div>
                   <div className="font-mono text-sm font-bold text-navy-900">
                     {formatNumber(product.specs.airflowM3h)} м³/ч
                   </div>
@@ -245,7 +247,7 @@ export function ProductDetailPage() {
               {product.specs.pressurePa > 0 && (
                 <div className="rounded-lg border border-graphite-200 bg-graphite-50 p-3">
                   <Gauge className="mb-1 h-4 w-4 text-electric-600" />
-                  <div className="font-mono text-[10px] uppercase text-graphite-500">Давление</div>
+                  <div className="font-mono text-[10px] uppercase text-graphite-500">{s.product.pressure}</div>
                   <div className="font-mono text-sm font-bold text-navy-900">
                     {formatNumber(product.specs.pressurePa)} Па
                   </div>
@@ -253,12 +255,12 @@ export function ProductDetailPage() {
               )}
               <div className="rounded-lg border border-graphite-200 bg-graphite-50 p-3">
                 <Zap className="mb-1 h-4 w-4 text-electric-600" />
-                <div className="font-mono text-[10px] uppercase text-graphite-500">Мощность</div>
+                <div className="font-mono text-[10px] uppercase text-graphite-500">{s.product.power}</div>
                 <div className="font-mono text-sm font-bold text-navy-900">{product.specs.powerKw} кВт</div>
               </div>
               <div className="rounded-lg border border-graphite-200 bg-graphite-50 p-3">
                 <Volume2 className="mb-1 h-4 w-4 text-electric-600" />
-                <div className="font-mono text-[10px] uppercase text-graphite-500">Шум</div>
+                <div className="font-mono text-[10px] uppercase text-graphite-500">{s.product.noise}</div>
                 <div className="font-mono text-sm font-bold text-navy-900">{product.specs.noiseDb} дБА</div>
               </div>
             </div>
@@ -276,7 +278,7 @@ export function ProductDetailPage() {
                 <div className="price-uzs text-3xl font-extrabold text-navy-950 md:text-4xl">
                   {formatUZS(product.priceUzs)}
                 </div>
-                <div className="mt-1 text-xs text-graphite-500">Цена указана за 1 шт. с учётом НДС 12%</div>
+                <div className="mt-1 text-xs text-graphite-500">{s.product.withVat}</div>
               </div>
 
               <div
@@ -288,7 +290,7 @@ export function ProductDetailPage() {
                 )}
               >
                 <span className={cn('h-2 w-2 rounded-full', product.inStock ? 'bg-emerald-500' : 'bg-amber-500')} />
-                {product.inStock ? `В наличии в Ташкенте: ${product.stockQty} шт.` : 'Под заказ (5–7 дней)'}
+                {product.inStock ? `${s.product.inStock}: ${product.stockQty}` : s.product.onOrder}
               </div>
             </div>
 
@@ -332,13 +334,13 @@ export function ProductDetailPage() {
                 onClick={() => addItem(product, quantity, true)}
               >
                 <ShoppingCart className="h-5 w-5" />
-                Добавить в корзину · {formatUZS(product.priceUzs * quantity)}
+                {s.product.addToCart} · {formatUZS(product.priceUzs * quantity)}
               </Button>
             </div>
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <Button variant="default" size="lg" onClick={handleBuyNow}>
-                Купить и оформить заказ
+                {s.product.buyNow}
               </Button>
               <Button
                 variant="outline"
@@ -346,7 +348,7 @@ export function ProductDetailPage() {
                 onClick={() => openQuoteModal({ sku: product.sku, name: product.name })}
               >
                 <FileText className="h-4 w-4 text-electric-600" />
-                Запросить КП для юрлица
+                {s.product.requestQuoteB2B}
               </Button>
             </div>
 
@@ -370,7 +372,7 @@ export function ProductDetailPage() {
                 className="inline-flex items-center gap-2 font-semibold text-electric-700 hover:underline"
               >
                 <Download className="h-4 w-4 shrink-0" />
-                Скачать тех. паспорт
+                {s.product.downloadDatasheet}
               </button>
             </div>
           </div>
@@ -380,9 +382,9 @@ export function ProductDetailPage() {
         <div className="mt-8 rounded-2xl border border-graphite-200 bg-white p-5 shadow-sm md:p-8">
           <Tabs defaultValue="specs">
             <TabsList>
-              <TabsTrigger value="specs">Технические характеристики</TabsTrigger>
-              <TabsTrigger value="description">Описание и применение</TabsTrigger>
-              <TabsTrigger value="docs">Документация и гарантия</TabsTrigger>
+              <TabsTrigger value="specs">{s.product.tabSpecs}</TabsTrigger>
+              <TabsTrigger value="description">{s.product.tabDesc}</TabsTrigger>
+              <TabsTrigger value="docs">{s.product.tabDocs}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="specs">
@@ -473,13 +475,13 @@ export function ProductDetailPage() {
           <div className="mt-14">
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
-                <div className="spec-label mb-1 text-electric-600">Рекомендации</div>
+                <div className="spec-label mb-1 text-electric-600">{s.product.relatedEyebrow}</div>
                 <h2 className="font-display text-2xl font-extrabold text-navy-950 md:text-3xl">
-                  Похожие модели и автоматика
+                  {s.product.relatedTitle}
                 </h2>
               </div>
               <Button variant="outline" size="sm" asChild>
-                <Link to="/catalog">Весь каталог</Link>
+                <Link to="/catalog">{s.product.allCatalog}</Link>
               </Button>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

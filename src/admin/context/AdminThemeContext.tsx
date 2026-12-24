@@ -28,6 +28,12 @@ export function AdminThemeProvider({ children }: { children: React.ReactNode }) 
     } catch {
       // Ignore storage errors
     }
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
@@ -35,19 +35,6 @@ export function AdminLayout() {
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  // Sync dark class onto documentElement while inside /admin so Radix portals match theme
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    return () => {
-      root.classList.remove('dark');
-    };
-  }, [isDark]);
 
   const newOrdersCount = orders.filter((o) => o.status === 'new').length;
   const newInquiriesCount = inquiries.filter((i) => (i.status ?? 'new') === 'new').length;

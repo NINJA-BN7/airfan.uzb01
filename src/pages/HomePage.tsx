@@ -22,17 +22,11 @@ import { Badge } from '@/components/ui/badge';
 import { ProductCard } from '@/components/product/ProductCard';
 import type { LayoutOutletContext } from '@/components/layout/Layout';
 import { INDUSTRIES, SEED_CATEGORIES, SEED_PRODUCTS } from '@/data/catalog';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { getProductImageClass, getProductImageFrameClass } from '@/lib/media';
 import { fetchCategories, fetchProducts } from '@/services/catalogService';
 import type { Category, Product } from '@/types/database';
 import { cn } from '@/lib/utils';
-
-const STATS = [
-  { value: '15+', label: 'лет в промышленной вентиляции' },
-  { value: '450+', label: 'коммерческих объектов по РУз' },
-  { value: '24–36 мес', label: 'официальная гарантия и сервис' },
-  { value: '2 400 м²', label: 'собственный склад в Ташкенте' },
-];
 
 const ADVANTAGES = [
   {
@@ -71,6 +65,7 @@ const INDUSTRY_ICONS = [Warehouse, Factory, UtensilsCrossed, Building2];
 
 export function HomePage() {
   const { openQuoteModal } = useOutletContext<LayoutOutletContext>();
+  const { s, getCategoryName, getCategoryDesc } = useSiteI18n();
   const [categories, setCategories] = useState<Category[]>(SEED_CATEGORIES);
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>(
     SEED_PRODUCTS.filter((p) => p.isFeatured).slice(0, 8)
@@ -120,7 +115,7 @@ export function HomePage() {
               className="mb-5 inline-flex items-center gap-2 rounded-full border border-electric-500/40 bg-navy-950/75 px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-electric-300 backdrop-blur-sm"
             >
               <span className="h-2 w-2 rounded-full bg-electric-400 animate-pulse" />
-              B2B-поставка промышленной вентиляции · Узбекистан
+              {s.home.badge}
             </motion.div>
 
             <motion.h1
@@ -129,7 +124,9 @@ export function HomePage() {
               transition={{ duration: 0.5, delay: 0.08 }}
               className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[58px]"
             >
-              Инженерные системы вентиляции <span className="text-electric-400">промышленного</span> уровня
+              {s.home.heroTitleBefore}
+              <span className="text-electric-400">{s.home.heroTitleHighlight}</span>
+              {s.home.heroTitleAfter}
             </motion.h1>
 
             <motion.p
@@ -138,7 +135,7 @@ export function HomePage() {
               transition={{ duration: 0.5, delay: 0.16 }}
               className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 md:text-lg"
             >
-              Осевые, радиальные, канальные и крышные вентиляторы со склада в Ташкенте. Расчёт под объект, официальный договор с НДС 12% и гарантия до 36 месяцев.
+              {s.home.heroDesc}
             </motion.p>
 
             <motion.div
@@ -149,12 +146,12 @@ export function HomePage() {
             >
               <Button variant="electric" size="xl" asChild>
                 <Link to="/catalog">
-                  Перейти в каталог
+                  {s.home.ctaCatalog}
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
               <Button variant="outlineLight" size="xl" onClick={() => openQuoteModal()}>
-                Подобрать оборудование
+                {s.home.ctaSelect}
               </Button>
             </motion.div>
 
@@ -166,11 +163,12 @@ export function HomePage() {
               className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300"
             >
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-electric-400" />В наличии более 320 позиций
+                <CheckCircle2 className="h-4 w-4 text-electric-400" />
+                {s.home.trustStock}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-electric-400" />
-                Промокод B2B: <strong className="font-mono text-white">AIRFAN10</strong> (−10%)
+                {s.home.trustPromo}
               </span>
             </motion.div>
           </div>
@@ -179,7 +177,7 @@ export function HomePage() {
         {/* Metrics Strip */}
         <div className="relative border-t border-white/10 bg-navy-950/80 backdrop-blur-md">
           <div className="industrial-container grid grid-cols-2 divide-y divide-white/10 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {STATS.map((stat) => (
+            {s.home.stats.map((stat) => (
               <div key={stat.label} className="px-4 py-6 lg:px-8">
                 <div className="font-mono text-2xl font-bold text-white md:text-3xl">{stat.value}</div>
                 <div className="mt-1 text-xs text-slate-400 md:text-sm">{stat.label}</div>
@@ -194,14 +192,14 @@ export function HomePage() {
         <div className="industrial-container">
           <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <div className="spec-label mb-2 text-electric-600">Номенклатура AIRFAN</div>
+              <div className="spec-label mb-2 text-electric-600">{s.home.categoriesEyebrow}</div>
               <h2 className="font-display text-3xl font-extrabold text-navy-950 md:text-4xl">
-                Категории оборудования
+                {s.home.categoriesTitle}
               </h2>
             </div>
             <Button variant="outline" asChild>
               <Link to="/catalog">
-                Смотреть все модели
+                {s.home.categoriesAll}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -238,10 +236,10 @@ export function HomePage() {
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-display text-xl font-bold text-navy-900 transition-colors group-hover:text-electric-600">
-                      {category.name}
+                      {getCategoryName(category.slug, category.name)}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-graphite-600">
-                      {category.shortDescription}
+                      {getCategoryDesc(category.slug, category.shortDescription)}
                     </p>
                   </div>
                 </Link>
@@ -256,24 +254,24 @@ export function HomePage() {
         <div className="industrial-container">
           <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <div className="spec-label mb-2 text-electric-600">Популярные решения</div>
+              <div className="spec-label mb-2 text-electric-600">{s.home.featuredEyebrow}</div>
               <h2 className="font-display text-3xl font-extrabold text-navy-950 md:text-4xl">
-                Востребованные модели на складе
+                {s.home.featuredTitle}
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/catalog?category=fans">Вентиляторы</Link>
+                <Link to="/catalog?category=fans">{s.home.chipFans}</Link>
               </Button>
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/catalog?category=heaters">Отопление</Link>
+                <Link to="/catalog?category=heaters">{s.home.chipHeaters}</Link>
               </Button>
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/catalog?category=bio-coolers">Био-охладители</Link>
+                <Link to="/catalog?category=bio-coolers">{s.home.chipBio}</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link to="/catalog">
-                  Весь каталог
+                  {s.product.allCatalog}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>
@@ -292,9 +290,9 @@ export function HomePage() {
       <section className="industrial-section bg-navy-900 text-white">
         <div className="industrial-container">
           <div className="mb-10 max-w-2xl">
-            <div className="spec-label mb-2 text-electric-400">Отраслевые решения</div>
+            <div className="spec-label mb-2 text-electric-400">{s.home.industriesEyebrow}</div>
             <h2 className="font-display text-3xl font-extrabold text-white md:text-4xl">
-              Оборудование, рассчитанное на реальные нагрузки
+              {s.home.industriesTitle}
             </h2>
           </div>
 
@@ -322,7 +320,7 @@ export function HomePage() {
                     {industry.description}
                   </p>
                   <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-electric-400">
-                    Подобрать серию
+                    {s.home.industriesCta}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
@@ -337,19 +335,20 @@ export function HomePage() {
         <div className="industrial-container">
           <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <div className="spec-label mb-2 text-electric-600">Преимущества B2B</div>
+              <div className="spec-label mb-2 text-electric-600">{s.home.advantagesEyebrow}</div>
               <h2 className="font-display text-3xl font-extrabold text-navy-950 md:text-4xl">
-                Почему проектные и монтажные компании выбирают AIRFAN
+                {s.home.advantagesTitle}
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-graphite-600 lg:col-span-5 md:text-base">
-              Мы не просто продаём вентиляторы — мы берём на себя аэродинамический расчёт, комплектацию автоматикой, логистику и постгарантийную поддержку.
+              {s.home.advantagesDesc}
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ADVANTAGES.map((adv) => {
+            {ADVANTAGES.map((adv, idx) => {
               const Icon = adv.icon;
+              const loc = s.home.advantages[idx] ?? adv;
               return (
                 <div
                   key={adv.title}
@@ -358,8 +357,8 @@ export function HomePage() {
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-electric-400">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-navy-900">{adv.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-graphite-600">{adv.description}</p>
+                  <h3 className="font-display text-lg font-bold text-navy-900">{loc.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-graphite-600">{loc.description}</p>
                 </div>
               );
             })}
@@ -376,22 +375,22 @@ export function HomePage() {
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-electric-400">
                 <Wind className="h-4 w-4" />
-                Бесплатный инженерный подбор
+                {s.home.ctaEyebrow}
               </div>
               <h2 className="font-display text-2xl font-extrabold text-white sm:text-3xl md:text-4xl">
-                Нужен расчёт вентиляции для вашего объекта или смета с НДС?
+                {s.home.ctaTitle}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">
-                Оставьте заявку — подберём оптимальную модель по производительности и уровню шума, предложим аналоги и выставим официальное КП в течение рабочего дня.
+                {s.home.ctaDesc}
               </p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <Button variant="electric" size="xl" onClick={() => openQuoteModal()}>
                 <Zap className="h-5 w-5" />
-                Запросить КП
+                {s.home.ctaQuote}
               </Button>
               <Button variant="outlineLight" size="xl" asChild>
-                <Link to="/contacts">Контакты и склады</Link>
+                <Link to="/contacts">{s.home.ctaContacts}</Link>
               </Button>
             </div>
           </div>

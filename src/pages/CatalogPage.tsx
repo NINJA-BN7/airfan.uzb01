@@ -27,6 +27,7 @@ import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { SEED_CATEGORIES, SEED_PRODUCTS } from '@/data/catalog';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
 import { formatNumber, pluralizeRu } from '@/lib/format';
 import { fetchCategories, fetchProducts } from '@/services/catalogService';
 import type { Category, Product } from '@/types/database';
@@ -36,6 +37,7 @@ import { cn } from '@/lib/utils';
 const PROTECTION_CLASSES = ['all', 'IP54', 'IP55', 'IP65'];
 
 export function CatalogPage() {
+  const { s, getCategoryName, getCategoryDesc } = useSiteI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const [categories, setCategories] = useState<Category[]>(SEED_CATEGORIES);
   const [products, setProducts] = useState<Product[]>(SEED_PRODUCTS);
@@ -166,7 +168,7 @@ export function CatalogPage() {
       {/* Categories */}
       <div>
         <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-graphite-500">
-          Категории
+          {s.catalog.categories}
         </h3>
         <div className="space-y-1">
           <button
@@ -179,7 +181,7 @@ export function CatalogPage() {
                 : 'text-graphite-700 hover:bg-graphite-100'
             )}
           >
-            <span>Все категории</span>
+            <span>{s.catalog.allCategories}</span>
             <span className={cn('font-mono text-xs', selectedCategory === 'all' ? 'text-electric-400' : 'text-graphite-400')}>
               {products.length}
             </span>
@@ -198,7 +200,7 @@ export function CatalogPage() {
                   active ? 'bg-navy-900 text-white' : 'text-graphite-700 hover:bg-graphite-100'
                 )}
               >
-                <span className="truncate pr-2">{cat.name}</span>
+                <span className="truncate pr-2">{getCategoryName(cat.slug, cat.name)}</span>
                 <span className={cn('font-mono text-xs', active ? 'text-electric-400' : 'text-graphite-400')}>
                   {count}
                 </span>
@@ -213,21 +215,21 @@ export function CatalogPage() {
       {/* Availability Checkboxes */}
       <div className="space-y-3">
         <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-graphite-500">
-          Наличие и статус
+          {s.catalog.availability}
         </h3>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-navy-900">
           <Checkbox
             checked={inStockOnly}
             onCheckedChange={(checked) => updateParam('inStock', checked ? '1' : null)}
           />
-          Только в наличии на складе
+          {s.catalog.inStockOnly}
         </label>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-navy-900">
           <Checkbox
             checked={featuredOnly}
             onCheckedChange={(checked) => updateParam('featured', checked ? '1' : null)}
           />
-          Хиты и рекомендации B2B
+          {s.catalog.featuredOnly}
         </label>
       </div>
 
@@ -236,7 +238,7 @@ export function CatalogPage() {
       {/* Protection Class */}
       <div>
         <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-graphite-500">
-          Класс защиты корпуса
+          {s.catalog.protectionClass}
         </h3>
         <div className="grid grid-cols-2 gap-2">
           {PROTECTION_CLASSES.map((cls) => {
@@ -253,7 +255,7 @@ export function CatalogPage() {
                     : 'border-graphite-200 bg-white text-graphite-700 hover:border-graphite-400'
                 )}
               >
-                {cls === 'all' ? 'Любой' : cls}
+                {cls === 'all' ? s.catalog.any : cls}
               </button>
             );
           })}
@@ -266,10 +268,10 @@ export function CatalogPage() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <Label className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-graphite-500">
-            Мин. расход
+            {s.catalog.minAirflow}
           </Label>
           <span className="font-mono text-xs font-semibold text-navy-900">
-            {minAirflow > 0 ? `от ${formatNumber(minAirflow)} м³/ч` : 'Любой'}
+            {minAirflow > 0 ? `${formatNumber(minAirflow)} м³/ч` : s.catalog.any}
           </span>
         </div>
         <Slider
@@ -285,9 +287,9 @@ export function CatalogPage() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <Label className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-graphite-500">
-            Макс. мощность
+            {s.catalog.maxPower}
           </Label>
-          <span className="font-mono text-xs font-semibold text-navy-900">до {maxPower} кВт</span>
+          <span className="font-mono text-xs font-semibold text-navy-900">≤ {maxPower} кВт</span>
         </div>
         <Slider
           value={[maxPower]}
@@ -301,7 +303,7 @@ export function CatalogPage() {
       {hasActiveFilters && (
         <Button variant="outline" size="sm" className="w-full" onClick={resetAllFilters}>
           <RotateCcw className="h-3.5 w-3.5" />
-          Сбросить все фильтры
+          {s.catalog.resetFilters}
         </Button>
       )}
     </div>
@@ -310,21 +312,21 @@ export function CatalogPage() {
   return (
     <div className="min-h-screen bg-graphite-50 pb-16">
       <PageHero
-        eyebrow="Каталог оборудования"
-        title={activeCategoryObj ? activeCategoryObj.name : 'Каталог промышленных вентиляторов'}
+        eyebrow={s.catalog.eyebrow}
+        title={activeCategoryObj ? getCategoryName(activeCategoryObj.slug, activeCategoryObj.name) : s.catalog.title}
         description={
           activeCategoryObj
-            ? activeCategoryObj.shortDescription
-            : 'Подберите осевые, радиальные, канальные, крышные вентиляторы и автоматику по производительности, давлению и мощности.'
+            ? getCategoryDesc(activeCategoryObj.slug, activeCategoryObj.shortDescription)
+            : s.catalog.desc
         }
         breadcrumbs={[
-          { label: 'Каталог', href: selectedCategory !== 'all' ? '/catalog' : undefined },
-          ...(activeCategoryObj ? [{ label: activeCategoryObj.name }] : []),
+          { label: s.nav.catalog, href: selectedCategory !== 'all' ? '/catalog' : undefined },
+          ...(activeCategoryObj ? [{ label: getCategoryName(activeCategoryObj.slug, activeCategoryObj.name) }] : []),
         ]}
       >
         <div className="rounded-lg border border-white/15 bg-navy-950/60 px-4 py-3 text-right backdrop-blur-sm">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-slate-400">
-            Найдено моделей
+            {s.catalog.foundModels}
           </div>
           <div className="font-mono text-2xl font-bold text-electric-400">{filteredProducts.length}</div>
         </div>
@@ -337,7 +339,7 @@ export function CatalogPage() {
             <div className="sticky top-[132px] rounded-xl border border-graphite-200 bg-white p-5 shadow-sm">
               <div className="mb-5 flex items-center gap-2 font-display text-base font-bold text-navy-900">
                 <SlidersHorizontal className="h-4 w-4 text-electric-600" />
-                Фильтры подбора
+                {s.catalog.filtersTitle}
               </div>
               {filterPanelContent}
             </div>
@@ -352,7 +354,7 @@ export function CatalogPage() {
                 <Input
                   value={searchInput}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  placeholder="Поиск по названию, артикулу, серии..."
+                  placeholder={s.catalog.searchPlaceholder}
                   className="pl-9 pr-9"
                 />
                 {searchInput && (
@@ -376,19 +378,19 @@ export function CatalogPage() {
                   className="lg:hidden"
                 >
                   <Filter className="h-4 w-4" />
-                  Фильтры
+                  {s.catalog.filtersBtn}
                 </Button>
 
                 <Select value={sortBy} onValueChange={(value) => updateParam('sort', value)}>
                   <SelectTrigger className="w-[210px]">
-                    <SelectValue placeholder="Сортировка" />
+                    <SelectValue placeholder={s.catalog.sortPopular} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="popular">По популярности</SelectItem>
-                    <SelectItem value="price_asc">Сначала дешевле</SelectItem>
-                    <SelectItem value="price_desc">Сначала дороже</SelectItem>
-                    <SelectItem value="airflow_desc">По расходу (макс.)</SelectItem>
-                    <SelectItem value="power_asc">По мощности (мин.)</SelectItem>
+                    <SelectItem value="popular">{s.catalog.sortPopular}</SelectItem>
+                    <SelectItem value="price_asc">{s.catalog.sortPriceAsc}</SelectItem>
+                    <SelectItem value="price_desc">{s.catalog.sortPriceDesc}</SelectItem>
+                    <SelectItem value="airflow_desc">{s.catalog.sortAirflow}</SelectItem>
+                    <SelectItem value="power_asc">{s.catalog.sortPower}</SelectItem>
                   </SelectContent>
                 </Select>
 
@@ -424,7 +426,7 @@ export function CatalogPage() {
               <div className="mb-5 flex flex-wrap items-center gap-2">
                 {activeCategoryObj && (
                   <Badge variant="electric" className="gap-1.5 py-1 pl-2.5 pr-1.5 normal-case">
-                    Категория: {activeCategoryObj.name}
+                    {getCategoryName(activeCategoryObj.slug, activeCategoryObj.name)}
                     <button type="button" onClick={() => updateParam('category', null)} aria-label="Убрать категорию">
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -432,7 +434,7 @@ export function CatalogPage() {
                 )}
                 {searchQuery && (
                   <Badge variant="secondary" className="gap-1.5 py-1 pl-2.5 pr-1.5 normal-case">
-                    Поиск: «{searchQuery}»
+                    «{searchQuery}»
                     <button type="button" onClick={() => handleSearchChange('')} aria-label="Убрать поиск">
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -440,7 +442,7 @@ export function CatalogPage() {
                 )}
                 {inStockOnly && (
                   <Badge variant="success" className="gap-1.5 py-1 pl-2.5 pr-1.5 normal-case">
-                    Только в наличии
+                    {s.catalog.inStockOnly}
                     <button type="button" onClick={() => updateParam('inStock', null)} aria-label="Убрать фильтр">
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -448,7 +450,7 @@ export function CatalogPage() {
                 )}
                 {featuredOnly && (
                   <Badge variant="secondary" className="gap-1.5 py-1 pl-2.5 pr-1.5 normal-case">
-                    Хиты B2B
+                    {s.catalog.featuredOnly}
                     <button type="button" onClick={() => updateParam('featured', null)} aria-label="Убрать фильтр">
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -464,7 +466,7 @@ export function CatalogPage() {
                 )}
                 {minAirflow > 0 && (
                   <Badge variant="secondary" className="gap-1.5 py-1 pl-2.5 pr-1.5 normal-case">
-                    От {formatNumber(minAirflow)} м³/ч
+                    ≥ {formatNumber(minAirflow)} м³/ч
                     <button type="button" onClick={() => updateParam('minAirflow', null)} aria-label="Убрать расход">
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -472,7 +474,7 @@ export function CatalogPage() {
                 )}
                 {maxPower < 15 && (
                   <Badge variant="secondary" className="gap-1.5 py-1 pl-2.5 pr-1.5 normal-case">
-                    До {maxPower} кВт
+                    ≤ {maxPower} кВт
                     <button type="button" onClick={() => updateParam('maxPower', null)} aria-label="Убрать мощность">
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -483,28 +485,30 @@ export function CatalogPage() {
                   onClick={resetAllFilters}
                   className="text-xs font-semibold text-electric-700 hover:underline"
                 >
-                  Сбросить всё
+                  {s.catalog.resetAll}
                 </button>
               </div>
             )}
 
             {/* Results Counter */}
             <div className="mb-4 text-xs font-medium text-graphite-500">
-              Показано {filteredProducts.length}{' '}
-              {pluralizeRu(filteredProducts.length, 'модель', 'модели', 'моделей')}
+              {s.catalog.showing}: {filteredProducts.length}{' '}
+              {s.nav.catalog === 'Каталог'
+                ? pluralizeRu(filteredProducts.length, 'модель', 'модели', 'моделей')
+                : ''}
             </div>
 
             {/* Product Grid / List */}
             {filteredProducts.length === 0 ? (
               <div className="rounded-xl border border-graphite-200 bg-white px-6 py-16 text-center">
                 <Search className="mx-auto mb-3 h-10 w-10 text-graphite-300" />
-                <h3 className="font-display text-xl font-bold text-navy-900">По вашему запросу ничего не найдено</h3>
+                <h3 className="font-display text-xl font-bold text-navy-900">{s.catalog.emptyTitle}</h3>
                 <p className="mx-auto mt-2 max-w-md text-sm text-graphite-500">
-                  Попробуйте смягчить параметры производительности, мощности или сбросить фильтры.
+                  {s.catalog.emptyDesc}
                 </p>
                 <Button variant="electric" className="mt-6" onClick={resetAllFilters}>
                   <RotateCcw className="h-4 w-4" />
-                  Сбросить фильтры
+                  {s.catalog.resetFilters}
                 </Button>
               </div>
             ) : (
@@ -530,12 +534,12 @@ export function CatalogPage() {
           <SheetHeader className="mb-6">
             <SheetTitle className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-electric-600" />
-              Фильтры каталога
+              {s.catalog.filtersTitle}
             </SheetTitle>
           </SheetHeader>
           {filterPanelContent}
           <Button variant="electric" className="mt-6 w-full" onClick={() => setMobileFilterOpen(false)}>
-            Показать ({filteredProducts.length})
+            {s.catalog.showResults} ({filteredProducts.length})
           </Button>
         </SheetContent>
       </Sheet>

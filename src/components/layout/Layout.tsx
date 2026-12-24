@@ -24,7 +24,7 @@ export function Layout() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-navy-900">
+    <div className="storefront-root flex min-h-screen flex-col bg-white text-navy-900 transition-colors dark:bg-navy-950 dark:text-slate-100">
       <Header onOpenQuote={() => openQuoteModal()} />
       <main className="flex-1">
         <Outlet context={{ openQuoteModal } satisfies LayoutOutletContext} />

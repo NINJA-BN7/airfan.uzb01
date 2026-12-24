@@ -10,7 +10,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/CartContext';
-import { formatUZS, pluralizeRu } from '@/lib/format';
+import { useSiteI18n } from '@/hooks/useSiteI18n';
+import { formatUZS } from '@/lib/format';
 
 export function CartDrawer() {
   const {
@@ -25,6 +26,7 @@ export function CartDrawer() {
     updateQuantity,
     removeItem,
   } = useCart();
+  const { s } = useSiteI18n();
 
   return (
     <Sheet open={isDrawerOpen} onOpenChange={setDrawerOpen}>
@@ -32,7 +34,7 @@ export function CartDrawer() {
         <SheetHeader className="border-b border-graphite-200 px-6 py-5">
           <SheetTitle className="flex items-center gap-2">
             <ShoppingBag className="h-5 w-5 text-electric-500" />
-            Корзина
+            {s.cart.drawerTitle}
             {totalItems > 0 && (
               <span className="ml-1 rounded bg-navy-900 px-2 py-0.5 font-mono text-xs text-white">
                 {totalItems}
@@ -41,8 +43,8 @@ export function CartDrawer() {
           </SheetTitle>
           <SheetDescription>
             {totalItems > 0
-              ? `${totalItems} ${pluralizeRu(totalItems, 'позиция', 'позиции', 'позиций')} к оформлению`
-              : 'Добавьте оборудование из каталога'}
+              ? `${totalItems} ${s.cart.perUnit}`
+              : s.cart.emptyDesc}
           </SheetDescription>
         </SheetHeader>
 
@@ -51,13 +53,11 @@ export function CartDrawer() {
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-graphite-100 text-graphite-400">
               <ShoppingBag className="h-8 w-8" />
             </div>
-            <p className="font-display text-lg font-bold text-navy-900">Ваша корзина пуста</p>
-            <p className="mt-1.5 max-w-xs text-sm text-graphite-500">
-              Перейдите в каталог, чтобы подобрать промышленные вентиляторы и автоматику AIRFAN.
-            </p>
+            <p className="font-display text-lg font-bold text-navy-900">{s.cart.emptyTitle}</p>
+            <p className="mt-1.5 max-w-xs text-sm text-graphite-500">{s.cart.emptyDesc}</p>
             <Button variant="electric" className="mt-6" asChild onClick={() => setDrawerOpen(false)}>
               <Link to="/catalog">
-                Открыть каталог
+                {s.cart.goCatalog}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -131,35 +131,35 @@ export function CartDrawer() {
             <div className="border-t border-graphite-200 bg-graphite-50 px-6 py-5">
               <div className="space-y-1.5 text-sm">
                 <div className="flex justify-between text-graphite-600">
-                  <span>Товары</span>
+                  <span>{s.cart.equipment}</span>
                   <span className="price-uzs">{formatUZS(subtotalUzs)}</span>
                 </div>
                 {discountUzs > 0 && (
                   <div className="flex justify-between text-emerald-700">
-                    <span>Скидка по промокоду</span>
+                    <span>{s.cart.discount}</span>
                     <span className="price-uzs">−{formatUZS(discountUzs)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-graphite-600">
-                  <span>Доставка (ориент.)</span>
-                  <span className="price-uzs">{deliveryUzs === 0 ? 'Бесплатно' : formatUZS(deliveryUzs)}</span>
+                  <span>{s.cart.delivery}</span>
+                  <span className="price-uzs">{deliveryUzs === 0 ? s.cart.free : formatUZS(deliveryUzs)}</span>
                 </div>
               </div>
               <Separator className="my-3" />
               <div className="mb-4 flex items-baseline justify-between">
-                <span className="font-semibold text-navy-900">Итого</span>
+                <span className="font-semibold text-navy-900">{s.cart.toPay}</span>
                 <span className="price-uzs text-xl font-bold text-navy-950">{formatUZS(totalUzs)}</span>
               </div>
 
               <div className="grid gap-2">
                 <Button variant="electric" size="lg" asChild onClick={() => setDrawerOpen(false)}>
                   <Link to="/checkout">
-                    Оформить заказ
+                    {s.cart.checkoutBtn}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="default" asChild onClick={() => setDrawerOpen(false)}>
-                  <Link to="/cart">Перейти в корзину</Link>
+                  <Link to="/cart">{s.cart.openCart}</Link>
                 </Button>
               </div>
             </div>
