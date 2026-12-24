@@ -30,7 +30,6 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
       <article className="group card-industrial flex flex-col overflow-hidden sm:flex-row">
         <Link
           to={`/product/${product.slug}`}
-          className="relative flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden bg-graphite-100 sm:aspect-auto sm:w-64"
           className={cn(
             'relative flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden sm:aspect-auto sm:w-64',
             getProductImageFrameClass(product.imageUrl)
@@ -39,7 +38,6 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
           <img
             src={product.imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             className={getProductImageClass(product.imageUrl)}
             loading="lazy"
           />
@@ -136,7 +134,6 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
     <article className="group card-industrial flex h-full flex-col overflow-hidden">
       <Link
         to={`/product/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden border-b border-graphite-100 bg-graphite-100"
         className={cn(
           'relative block aspect-[4/3] overflow-hidden border-b border-graphite-100',
           getProductImageFrameClass(product.imageUrl)
@@ -145,7 +142,6 @@ export function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           className={getProductImageClass(product.imageUrl)}
           loading="lazy"
         />

@@ -5,7 +5,6 @@ import { formatUZS } from '@/lib/format';
 import type { DeliveryMethod, Product } from '@/types/database';
 import type { CartItem } from '@/types/store';
 
-const CART_STORAGE_KEY = 'airfan_cart_v1';
 const CART_STORAGE_KEY = 'airfan_cart_v2';
 const PROMO_STORAGE_KEY = 'airfan_promo_v1';
 

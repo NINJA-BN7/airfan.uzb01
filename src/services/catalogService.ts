@@ -64,7 +64,6 @@ export async function fetchCategories(): Promise<Category[]> {
   return SEED_CATEGORIES;
 }
 
-const PRODUCTS_STORAGE_KEY = 'airfan_products_v1';
 const PRODUCTS_STORAGE_KEY = 'airfan_products_v2';
 
 function readLocalProducts(): Product[] | null {

@@ -42,12 +42,6 @@ import type { Product } from '@/types/database';
 import { cn } from '@/lib/utils';
 
 const PRESET_IMAGES = [
-  { label: 'Осевой', url: '/images/axial-fan.svg' },
-  { label: 'Радиальный', url: '/images/centrifugal-fan.svg' },
-  { label: 'Канальный', url: '/images/duct-fan.svg' },
-  { label: 'Крышный', url: '/images/roof-fan.svg' },
-  { label: 'Вытяжка', url: '/images/industrial-hood.svg' },
-  { label: 'Автоматика', url: '/images/automation-panel.svg' },
   { label: 'Вентилятор 1380', url: '/images/airfan/cat-fan-1380.png' },
   { label: 'Вентилятор 1120', url: '/images/airfan/fan-1120.png' },
   { label: 'Вентилятор 600', url: '/images/airfan/fan-600.png' },
@@ -114,20 +108,14 @@ export function AdminProductsPage() {
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
     defaultValues: {
-      imageUrl: '/images/axial-fan.svg',
       imageUrl: '/images/airfan/cat-fan-1380.png',
       name: '',
       sku: '',
-      categorySlug: 'axial',
-      priceUzs: 2500000,
-      powerKw: 0.75,
-      airflowM3h: 4500,
       categorySlug: 'fans',
       priceUzs: 4850000,
       powerKw: 1.1,
       airflowM3h: 44000,
       voltage: '380V',
-      noiseDb: 58,
       noiseDb: 68,
       inStock: true,
       stockQty: 10,
@@ -186,19 +174,14 @@ export function AdminProductsPage() {
   const openAddModal = () => {
     setEditingProduct(null);
     reset({
-      imageUrl: '/images/axial-fan.svg',
       imageUrl: '/images/airfan/cat-fan-1380.png',
       name: '',
       sku: `AF-${Math.floor(100 + Math.random() * 900)}`,
-      categorySlug: 'axial',
-      priceUzs: 2500000,
       categorySlug: 'fans',
       priceUzs: 3650000,
       powerKw: 0.75,
-      airflowM3h: 4500,
       airflowM3h: 32000,
       voltage: '380V',
-      noiseDb: 58,
       noiseDb: 64,
       inStock: true,
       stockQty: 10,

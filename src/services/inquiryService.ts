@@ -3,7 +3,6 @@ import { emitStoreSync } from '@/services/orderService';
 import { triggerInquiryTelegramAlert } from '@/services/telegramService';
 import type { InquiryRecord } from '@/types/database';
 
-const INQUIRIES_STORAGE_KEY = 'airfan_inquiries_v1';
 const INQUIRIES_STORAGE_KEY = 'airfan_inquiries_v2';
 
 export interface CreateInquiryInput {

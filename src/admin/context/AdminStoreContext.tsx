@@ -12,14 +12,10 @@ import { emitStoreSync } from '@/services/orderService';
 import type { AdminOrderStatus, AdminSettings, InquiryStatus } from '@/types/admin';
 import type { Category, Database, InquiryRecord, OrderRecord, Product } from '@/types/database';
 
-const PRODUCTS_KEY = 'airfan_products_v1';
-const ORDERS_KEY = 'airfan_orders_v1';
-const INQUIRIES_KEY = 'airfan_inquiries_v1';
 const PRODUCTS_KEY = 'airfan_products_v2';
 const ORDERS_KEY = 'airfan_orders_v2';
 const INQUIRIES_KEY = 'airfan_inquiries_v2';
 const SETTINGS_KEY = 'airfan_admin_settings_v1';
-const DEMO_SEEDED_KEY = 'airfan_demo_seeded_v1';
 const DEMO_SEEDED_KEY = 'airfan_demo_seeded_v2';
 
 type DbProduct = Database['public']['Tables']['products']['Row'];

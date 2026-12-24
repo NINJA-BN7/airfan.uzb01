@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -83,20 +82,6 @@ export function QuoteModal({
   }, [open, productName, productSku, reset]);
 
   const onSubmit = async (values: QuoteFormValues) => {
-    await submitInquiry({
-      name: values.name,
-      phone: values.phone,
-      company: values.company || undefined,
-      email: values.email || undefined,
-      topic: defaultTopic,
-      message: values.message,
-      productSku,
-      productName,
-    });
-    setSubmitted(true);
-    toast.success('Заявка успешно отправлена', {
-      description: 'Инженер AIRFAN свяжется с вами в течение 30 минут.',
-    });
     try {
       await submitInquiry({
         name: values.name,

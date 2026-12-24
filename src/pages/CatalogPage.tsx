@@ -33,7 +33,6 @@ import type { Category, Product } from '@/types/database';
 import type { SortOption } from '@/types/store';
 import { cn } from '@/lib/utils';
 
-const PROTECTION_CLASSES = ['all', 'IP44', 'IP54', 'IP55'];
 const PROTECTION_CLASSES = ['all', 'IP54', 'IP55', 'IP65'];
 
 export function CatalogPage() {
@@ -276,8 +275,6 @@ export function CatalogPage() {
         <Slider
           value={[minAirflow]}
           min={0}
-          max={16000}
-          step={500}
           max={44000}
           step={1000}
           onValueChange={([val]) => updateParam('minAirflow', val > 0 ? String(val) : null)}

@@ -10,7 +10,6 @@ import type {
   PaymentMethod,
 } from '@/types/database';
 
-const ORDERS_STORAGE_KEY = 'airfan_orders_v1';
 const ORDERS_STORAGE_KEY = 'airfan_orders_v2';
 
 export interface CreateOrderInput {

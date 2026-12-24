@@ -220,7 +220,6 @@ export function HomePage() {
                   to={`/catalog?category=${category.slug}`}
                   className="group card-industrial flex h-full flex-col overflow-hidden"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden border-b border-graphite-100 bg-graphite-100">
                   <div
                     className={cn(
                       'relative aspect-[16/11] overflow-hidden border-b border-graphite-100',
@@ -230,7 +229,6 @@ export function HomePage() {
                     <img
                       src={category.imageUrl}
                       alt={category.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       className={getProductImageClass(category.imageUrl)}
                       loading="lazy"
                     />
@@ -265,15 +263,12 @@ export function HomePage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/catalog?category=axial">Осевые</Link>
                 <Link to="/catalog?category=fans">Вентиляторы</Link>
               </Button>
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/catalog?category=centrifugal">Радиальные</Link>
                 <Link to="/catalog?category=heaters">Отопление</Link>
               </Button>
               <Button variant="secondary" size="sm" asChild>
-                <Link to="/catalog?category=duct">Канальные</Link>
                 <Link to="/catalog?category=bio-coolers">Био-охладители</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>

@@ -176,8 +176,6 @@ export function ProductDetailPage() {
         <div className="grid gap-8 rounded-2xl border border-graphite-200 bg-white p-5 shadow-sm md:p-8 lg:grid-cols-12">
           {/* Gallery */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-graphite-200 bg-graphite-100">
-              <img src={currentImg} alt={product.name} className="h-full w-full object-cover" />
             <div
               className={cn(
                 'relative aspect-[4/3] overflow-hidden rounded-xl border border-graphite-200',
@@ -199,7 +197,6 @@ export function ProductDetailPage() {
                     type="button"
                     onClick={() => setActiveImage(imgUrl)}
                     className={cn(
-                      'aspect-[4/3] overflow-hidden rounded-lg border-2 bg-graphite-100 transition-all',
                       'aspect-[4/3] overflow-hidden rounded-lg border-2 transition-all',
                       getProductImageFrameClass(imgUrl),
                       currentImg === imgUrl
@@ -207,7 +204,6 @@ export function ProductDetailPage() {
                         : 'border-graphite-200 opacity-75 hover:opacity-100'
                     )}
                   >
-                    <img src={imgUrl} alt={`${product.name} вид ${idx + 1}`} className="h-full w-full object-cover" />
                     <img src={imgUrl} alt={`${product.name} вид ${idx + 1}`} className={getProductImageClass(imgUrl)} />
                   </button>
                 ))}
