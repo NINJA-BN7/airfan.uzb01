@@ -11,6 +11,7 @@ import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OrderSuccessPage } from '@/pages/OrderSuccessPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
+import { ProjectsPage } from '@/pages/ProjectsPage';
 
 import { AdminAuthProvider } from '@/admin/context/AdminAuthContext';
 import { AdminI18nProvider } from '@/admin/context/AdminI18nContext';
@@ -40,6 +41,7 @@ export default function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/catalog" element={<CatalogPage />} />
                     <Route path="/product/:slug" element={<ProductDetailPage />} />
+                    <Route path="/projects" element={<ProjectsPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contacts" element={<ContactsPage />} />
                     <Route path="/cart" element={<CartPage />} />

@@ -61,6 +61,11 @@ export function Footer({ onOpenQuote }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/projects" className="transition-colors hover:text-electric-400">
+                  {s.nav.projects}
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="transition-colors hover:text-electric-400">
                   {s.footer.aboutLink}
                 </Link>

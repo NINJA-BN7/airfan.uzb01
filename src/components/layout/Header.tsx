@@ -41,6 +41,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
   const navLinks = [
     { to: '/', label: s.nav.home },
     { to: '/catalog', label: s.nav.catalog },
+    { to: '/projects', label: s.nav.projects },
     { to: '/about', label: s.nav.about },
     { to: '/contacts', label: s.nav.contacts },
   ];

@@ -4,6 +4,7 @@ export interface SiteTranslations {
   nav: {
     home: string;
     catalog: string;
+    projects: string;
     about: string;
     contacts: string;
     cart: string;
@@ -218,6 +219,22 @@ export interface SiteTranslations {
     printBtn: string;
     backToCatalog: string;
   };
+  projects: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    photosLabel: string;
+    filterAll: string;
+    filterFans: string;
+    filterHeaters: string;
+    filterPads: string;
+    filterBio: string;
+    openPhoto: string;
+    ctaEyebrow: string;
+    ctaTitle: string;
+    ctaDesc: string;
+    ctaSimilar: string;
+  };
   categoriesMap: Record<string, { name: string; desc: string }>;
 }
 
@@ -226,6 +243,7 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
     nav: {
       home: 'Главная',
       catalog: 'Каталог',
+      projects: 'Работы',
       about: 'О компании',
       contacts: 'Контакты',
       cart: 'Корзина',
@@ -456,6 +474,22 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
       printBtn: 'Распечатать',
       backToCatalog: 'Вернуться в каталог',
     },
+    projects: {
+      eyebrow: 'Фото выполненных работ',
+      title: 'Реализованные объекты AIRFAN',
+      desc: 'Примеры монтажа промышленных вентиляторов, отопительных агрегатов, гофра-панелей и био-охладителей на теплицах, складах и производственных объектах.',
+      photosLabel: 'Фотографий',
+      filterAll: 'Все работы',
+      filterFans: 'Вентиляторы',
+      filterHeaters: 'Отопление',
+      filterPads: 'Гофра-панели',
+      filterBio: 'Био-охладители',
+      openPhoto: 'Открыть фото',
+      ctaEyebrow: 'Проектирование и монтаж',
+      ctaTitle: 'Нужна такая же система вентиляции или охлаждения для вашего объекта?',
+      ctaDesc: 'Подберём оборудование по площади и нагрузкам, подготовим спецификацию и коммерческое предложение с НДС 12%.',
+      ctaSimilar: 'Запросить расчёт',
+    },
     categoriesMap: {
       fans: {
         name: 'Промышленные вентиляторы',
@@ -483,6 +517,7 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
     nav: {
       home: 'Bosh sahifa',
       catalog: 'Katalog',
+      projects: 'Ishlarimiz',
       about: 'Kompaniya haqida',
       contacts: 'Aloqa',
       cart: 'Savatcha',
@@ -713,6 +748,22 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
       printBtn: 'Chop etish',
       backToCatalog: 'Katalogga qaytish',
     },
+    projects: {
+      eyebrow: 'Bajarilgan ishlar suratlari',
+      title: 'AIRFAN amalga oshirgan obyektlar',
+      desc: 'Issiqxona, ombor va ishlab chiqarish binolarida sanoat ventilyatorlari, isitish agregatlari, gofra panellar va bio-sovutgichlar montajidan namuna suratlar.',
+      photosLabel: 'Suratlar',
+      filterAll: 'Barcha ishlar',
+      filterFans: 'Ventilyatorlar',
+      filterHeaters: 'Isitish',
+      filterPads: 'Gofra panellar',
+      filterBio: 'Bio-sovutgichlar',
+      openPhoto: 'Suratni ochish',
+      ctaEyebrow: 'Loyihalash va montaj',
+      ctaTitle: 'Obyektingiz uchun shunday ventilyatsiya yoki sovutish tizimi kerakmi?',
+      ctaDesc: 'Maydon va yuklamaga qarab uskunani tanlaymiz va 12% QQS bilan tijorat taklifini tayyorlaymiz.',
+      ctaSimilar: 'Hisob-kitob so‘rash',
+    },
     categoriesMap: {
       fans: {
         name: 'Sanoat ventilyatorlari',
@@ -740,6 +791,7 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
     nav: {
       home: 'Home',
       catalog: 'Catalog',
+      projects: 'Projects',
       about: 'About',
       contacts: 'Contacts',
       cart: 'Cart',
@@ -970,6 +1022,22 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
       printBtn: 'Print',
       backToCatalog: 'Back to catalog',
     },
+    projects: {
+      eyebrow: 'Completed Installations',
+      title: 'AIRFAN Project Gallery',
+      desc: 'Real installation photos of industrial fans, hydronic heaters, cooling pads, and evaporative bio-coolers across greenhouses, warehouses, and workshops.',
+      photosLabel: 'Photos',
+      filterAll: 'All projects',
+      filterFans: 'Fans',
+      filterHeaters: 'Heating',
+      filterPads: 'Cooling pads',
+      filterBio: 'Bio-coolers',
+      openPhoto: 'Open photo',
+      ctaEyebrow: 'Engineering & Installation',
+      ctaTitle: 'Need a similar ventilation or cooling system for your facility?',
+      ctaDesc: 'We size the equipment for your building and deliver a complete specification with a 12% VAT quote.',
+      ctaSimilar: 'Request quote',
+    },
     categoriesMap: {
       fans: {
         name: 'Industrial Fans',
@@ -994,3 +1062,4 @@ export const SITE_TRANSLATIONS: Record<AdminLang, SiteTranslations> = {
     },
   },
 };
+
