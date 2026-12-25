@@ -220,7 +220,7 @@ export function HomePage() {
                 >
                   <div
                     className={cn(
-                      'relative aspect-[16/11] overflow-hidden border-b border-graphite-100',
+                      'relative aspect-[4/3] overflow-hidden border-b border-graphite-100',
                       getProductImageFrameClass(category.imageUrl)
                     )}
                   >
